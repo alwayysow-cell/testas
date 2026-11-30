@@ -14,7 +14,7 @@
     :root {
       --u: min(calc(100vw / 1600), calc(100vh / 900));
       --cream: #f5efe2;
-      --cream-soft: rgba(245, 239, 226, 0.72);
+      --cream-soft: rgba(245, 239, 226, 0.74);
       --cream-dim: rgba(245, 239, 226, 0.45);
       --border: rgba(245, 239, 226, 0.14);
       --ink: #121210;
@@ -46,7 +46,7 @@
     button { cursor: pointer; }
 
     /* ===================================================================== */
-    /* 1. FULLSCREEN HERO + 3D FLOWER VALLEY                                 */
+    /* 1. HERO & REALISTIC BOTANICAL MEADOW                                  */
     /* ===================================================================== */
     .hero-viewport {
       position: relative;
@@ -54,19 +54,16 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background: #030302;
+      background: #040403;
     }
 
-    #valley {
+    #meadow-canvas {
       position: absolute;
       inset: 0;
-      z-index: 1;
-    }
-
-    #valley canvas {
+      width: 100%;
+      height: 100%;
       display: block;
-      width: 100% !important;
-      height: 100% !important;
+      z-index: 1;
     }
 
     .valley-vignette {
@@ -75,11 +72,11 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.92) 100%),
-        linear-gradient(to bottom, rgba(5, 5, 4, 0.5) 0%, transparent 22%, transparent 76%, var(--bg) 100%);
+        radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.65) 75%, rgba(0, 0, 0, 0.92) 100%),
+        linear-gradient(to bottom, rgba(4, 4, 3, 0.48) 0%, transparent 20%, transparent 78%, var(--bg) 100%);
     }
 
-    /* Fixed Minimal Header */
+    /* Header */
     header {
       position: fixed;
       top: 0;
@@ -94,14 +91,14 @@
     }
 
     header.scrolled {
-      background: rgba(5, 5, 4, 0.78);
+      background: rgba(5, 5, 4, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .logo {
-      font-size: calc(24 * var(--u));
+      font-size: calc(25 * var(--u));
       font-weight: 500;
       letter-spacing: -0.02em;
       display: inline-flex;
@@ -119,20 +116,15 @@
     nav {
       display: flex;
       align-items: center;
-      gap: calc(40 * var(--u));
+      gap: calc(42 * var(--u));
       font-size: calc(13.5 * var(--u));
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
-    nav a:not(.pill) {
-      transition: opacity 0.2s;
-    }
-
-    nav a:not(.pill):hover {
-      opacity: 0.6;
-    }
+    nav a:not(.pill) { transition: opacity 0.2s; }
+    nav a:not(.pill):hover { opacity: 0.6; }
 
     .pill {
       display: inline-flex;
@@ -155,7 +147,7 @@
       background: #ffffff;
     }
 
-    /* Hero Overlay */
+    /* Centered Hero Typography */
     .hero-ui {
       position: absolute;
       inset: 0;
@@ -168,29 +160,23 @@
       text-align: center;
       padding: 0 20px;
       opacity: 0;
-      transition: opacity 1.3s ease;
+      transition: opacity 1.2s ease;
     }
 
-    .hero-ui.on {
-      opacity: 1;
-    }
-
-    .hero-ui a,
-    .hero-ui button {
-      pointer-events: auto;
-    }
+    .hero-ui.on { opacity: 1; }
+    .hero-ui a, .hero-ui button { pointer-events: auto; }
 
     h1 {
-      font: 400 calc(154 * var(--u)) / 0.92 Antonio, "Arial Narrow", sans-serif;
+      font: 400 calc(156 * var(--u)) / 0.92 Antonio, "Arial Narrow", sans-serif;
       letter-spacing: -0.012em;
       white-space: nowrap;
-      text-shadow: 0 10px 44px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 10px 44px rgba(0, 0, 0, 0.88);
     }
 
     .cap {
       margin-top: calc(38 * var(--u));
-      font-size: calc(19 * var(--u));
-      line-height: 1.4;
+      font-size: calc(19.5 * var(--u));
+      line-height: 1.38;
       color: rgba(245, 239, 226, 0.92);
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
     }
@@ -203,8 +189,7 @@
       height: calc(58 * var(--u));
       border: 1.5px solid var(--cream);
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.22);
       transition: background 0.3s, color 0.3s, transform 0.3s;
     }
 
@@ -293,7 +278,7 @@
     }
 
     /* ===================================================================== */
-    /* 2. STUDIO CONTENT SECTIONS (Clean Monochrome Layout)                  */
+    /* 2. STUDIO CONTENT SECTIONS                                            */
     /* ===================================================================== */
     main {
       position: relative;
@@ -334,7 +319,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* Filter Pills */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -359,7 +343,6 @@
       border-color: var(--cream);
     }
 
-    /* Case Cards & Interactive Sandboxes */
     .cases-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -377,13 +360,8 @@
       transition: border-color 0.25s;
     }
 
-    .case-card:hover {
-      border-color: rgba(245, 239, 226, 0.38);
-    }
-
-    .case-card.hidden-card {
-      display: none;
-    }
+    .case-card:hover { border-color: rgba(245, 239, 226, 0.38); }
+    .case-card.hidden-card { display: none; }
 
     .card-top {
       display: flex;
@@ -474,7 +452,6 @@
       color: var(--cream-dim);
     }
 
-    /* Services & Products Grid */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -505,7 +482,6 @@
       margin-bottom: 20px;
     }
 
-    /* Calculator */
     .calc-panel {
       margin-top: 24px;
       background: #0b0b0a;
@@ -551,7 +527,6 @@
       gap: 14px;
     }
 
-    /* Contact & Brief */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
@@ -577,9 +552,7 @@
       padding: 26px;
     }
 
-    .field {
-      margin-bottom: 16px;
-    }
+    .field { margin-bottom: 16px; }
 
     .field label {
       display: block;
@@ -603,9 +576,7 @@
     }
 
     .field input:focus,
-    .field textarea:focus {
-      border-color: var(--cream);
-    }
+    .field textarea:focus { border-color: var(--cream); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -674,10 +645,10 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- HERO: NOCTURNAL FLOWER VALLEY                                         -->
+  <!-- HERO: STATIC BOTANICAL FLOWER MEADOW (OVERHEAD PERSPECTIVE)           -->
   <!-- ===================================================================== -->
   <section class="hero-viewport" id="top">
-    <div id="valley" aria-hidden="true"></div>
+    <canvas id="meadow-canvas" aria-hidden="true"></canvas>
     <div class="valley-vignette" aria-hidden="true"></div>
 
     <div class="hero-ui" id="ui">
@@ -685,7 +656,7 @@
       <p class="cap">Сайты, Telegram-боты и Mini Apps.<br />Создаём цифровые продукты под ключ.</p>
       <a class="go" href="#work" id="go" aria-label="Смотреть примеры работ">
         <svg viewBox="0 0 24 24">
-          <path d="M12 4v16M6 14l6 6 6-6" />
+          <path d="M4 12h16M14 6l6 6-6 6" />
         </svg>
       </a>
     </div>
@@ -1088,416 +1059,299 @@
 
   <script>
     // =======================================================================
-    // SAFE REVEAL & HEADER SCROLL
+    // 1. SAFE PAGE REVEAL & HEADER SCROLL
     // =======================================================================
     function revealPage() {
       document.getElementById('loader').classList.add('gone');
       document.getElementById('ui').classList.add('on');
     }
-    setTimeout(revealPage, 800);
+    setTimeout(revealPage, 500);
 
     window.addEventListener('scroll', () => {
       document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
 
     // =======================================================================
-    // CALM, HIGH-DETAIL BOTANICAL NIGHT VALLEY (Three.js with CDN Fallback)
+    // 2. STATIC OVERHEAD BOTANICAL MEADOW (2D Offscreen Sprites, Zero Jitter)
     // =======================================================================
-    let valleyControl = null;
+    (function initMeadow() {
+      const canvas = document.getElementById('meadow-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const isMobile = window.innerWidth < 820;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    function initBotanicalValley() {
-      const container = document.getElementById('valley');
-      if (!window.THREE) { revealPage(); return; }
+      let W = 0, H = 0;
 
-      const isMobile = window.innerWidth < 820 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2);
-
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x030302);
-      scene.fog = new THREE.FogExp2(0x030302, 0.024);
-
-      const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 130);
-      const rig = new THREE.Group();
-      rig.add(camera);
-      scene.add(rig);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'high-performance' });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(dpr);
-      container.appendChild(renderer.domElement);
-
-      // Generate 3 distinct botanical textures: detailed blossom, fern frond, soft bokeh orb
-      function makeBlossomTexture() {
+      // Pre-render crisp botanical sprites onto offscreen canvases (high FPS, zero jitter)
+      function createSprite(size, drawFn) {
         const c = document.createElement('canvas');
-        c.width = 128; c.height = 128;
-        const ctx = c.getContext('2d');
-        ctx.translate(64, 64);
-
-        const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 60);
-        glow.addColorStop(0, 'rgba(255,252,245,0.55)');
-        glow.addColorStop(0.55, 'rgba(245,239,226,0.14)');
-        glow.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(0, 0, 60, 0, Math.PI * 2); ctx.fill();
-
-        for (let i = 0; i < 6; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI * 2) / 6);
-          const pGrad = ctx.createLinearGradient(0, 0, 0, -42);
-          pGrad.addColorStop(0, 'rgba(220,214,200,0.95)');
-          pGrad.addColorStop(0.65, 'rgba(255,252,245,0.92)');
-          pGrad.addColorStop(1, 'rgba(245,239,226,0.2)');
-          ctx.fillStyle = pGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, -4);
-          ctx.bezierCurveTo(-13, -16, -11, -36, 0, -42);
-          ctx.bezierCurveTo(11, -36, 13, -16, 0, -4);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        ctx.fillStyle = '#fffdf8';
-        ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(40,36,28,0.45)';
-        ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2); ctx.fill();
-        return new THREE.CanvasTexture(c);
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+        g.translate(size / 2, size / 2);
+        drawFn(g, size / 2);
+        return c;
       }
 
-      function makeFernTexture() {
-        const c = document.createElement('canvas');
-        c.width = 128; c.height = 128;
-        const ctx = c.getContext('2d');
-        ctx.translate(64, 114);
-        ctx.strokeStyle = 'rgba(210,205,192,0.75)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(4, -50, 0, -98); ctx.stroke();
-
-        for (let y = -16; y >= -92; y -= 11) {
-          const w = (1 - Math.abs(y + 52) / 52) * 26 + 8;
-          ctx.fillStyle = 'rgba(195,190,178,0.68)';
-          ctx.beginPath();
-          ctx.ellipse(-w * 0.55, y, w * 0.55, 3.4, -0.25, 0, Math.PI * 2);
-          ctx.ellipse(w * 0.55, y - 3, w * 0.55, 3.4, 0.25, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        return new THREE.CanvasTexture(c);
-      }
-
-      function makeBokehTexture() {
-        const c = document.createElement('canvas');
-        c.width = 64; c.height = 64;
-        const ctx = c.getContext('2d');
-        const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-        g.addColorStop(0, 'rgba(255,250,238,0.95)');
-        g.addColorStop(0.5, 'rgba(245,239,226,0.45)');
-        g.addColorStop(0.85, 'rgba(245,239,226,0.12)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 64, 64);
-        return new THREE.CanvasTexture(c);
-      }
-
-      const texBlossom = makeBlossomTexture();
-      const texFern = makeFernTexture();
-      const texBokeh = makeBokehTexture();
-
-      // Smooth valley spline
-      const loopLength = 220;
-      const curvePts = [];
-      for (let i = 0; i < 16; i++) {
-        const t = i / 16;
-        curvePts.push(new THREE.Vector3(
-          Math.sin(t * Math.PI * 4) * 6.5,
-          3.1 + Math.cos(t * Math.PI * 2) * 0.5,
-          -t * loopLength
-        ));
-      }
-      const curve = new THREE.CatmullRomCurve3(curvePts, true);
-
-      // Scatter lush meadow of blossoms & ferns (NormalBlending for depth, no jitter)
-      const count = isMobile ? 2200 : 4800;
-      const pos = new Float32Array(count * 3);
-      const col = new Float32Array(count * 3);
-      const scale = new Float32Array(count);
-      const seed = new Float32Array(count);
-      const kind = new Float32Array(count); // 0 = blossom, 1 = fern
-
-      const shades = [
-        new THREE.Color('#f5efe2'),
-        new THREE.Color('#e6dfd0'),
-        new THREE.Color('#cfc7b6'),
-        new THREE.Color('#a8a296'),
-        new THREE.Color('#7c786f')
-      ];
-
-      for (let i = 0; i < count; i++) {
-        const z = -Math.random() * loopLength;
-        const centerX = Math.sin((-z / loopLength) * Math.PI * 4) * 6.5;
-        const side = Math.random() > 0.5 ? 1 : -1;
-        const distFromPath = (0.5 + Math.pow(Math.random(), 0.72) * 22.0) * side;
-        const x = centerX + distFromPath;
-        const slopeY = Math.pow(Math.abs(distFromPath) * 0.14, 1.8) * 2.3;
-        const hillY = Math.sin(x * 0.2 + z * 0.07) * 0.55;
-        const y = slopeY + hillY - 1.5 + (Math.random() - 0.5) * 0.25;
-
-        pos[i * 3] = x;
-        pos[i * 3 + 1] = y;
-        pos[i * 3 + 2] = z;
-
-        const isFern = Math.random() > 0.52;
-        kind[i] = isFern ? 1.0 : 0.0;
-
-        const c = isFern
-          ? shades[3 + (i % 2)].clone().multiplyScalar(0.65 + Math.random() * 0.35)
-          : shades[i % 3].clone().multiplyScalar(0.75 + Math.random() * 0.25);
-
-        col[i * 3] = c.r;
-        col[i * 3 + 1] = c.g;
-        col[i * 3 + 2] = c.b;
-
-        scale[i] = isFern ? 0.85 + Math.random() * 0.85 : 0.75 + Math.random() * 1.1;
-        seed[i] = Math.random() * Math.PI * 2;
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
-      geo.setAttribute('aScale', new THREE.BufferAttribute(scale, 1));
-      geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
-      geo.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
-
-      const mat = new THREE.ShaderMaterial({
-        uniforms: {
-          uTime: { value: 0 },
-          uCamZ: { value: 0 },
-          uLoop: { value: loopLength },
-          uMouse: { value: new THREE.Vector2(99, 99) },
-          uHover: { value: 0 },
-          uDpr: { value: dpr },
-          uBlossom: { value: texBlossom },
-          uFern: { value: texFern },
-          uBokeh: { value: texBokeh }
-        },
-        vertexShader: `
-          attribute vec3 aColor;
-          attribute float aScale;
-          attribute float aSeed;
-          attribute float aKind;
-
-          uniform float uTime;
-          uniform float uCamZ;
-          uniform float uLoop;
-          uniform vec2 uMouse;
-          uniform float uHover;
-          uniform float uDpr;
-
-          varying vec3 vColor;
-          varying float vAlpha;
-          varying float vKind;
-          varying float vBlur;
-          varying float vHover;
-
-          void main() {
-            vColor = aColor;
-            vKind = aKind;
-            vHover = uHover;
-
-            vec3 p = position;
-            float relZ = mod((p.z - uCamZ) + uLoop * 0.15, uLoop) - uLoop * 0.85;
-            p.z = uCamZ + relZ;
-
-            // Very gentle, slow breeze (no jitter)
-            p.x += sin(uTime * 0.45 + aSeed) * 0.06;
-
-            // Hover on arrow button: gently lift & disperse into floating fireflies (like 00:02 in video)
-            if (uHover > 0.001) {
-              vec3 drift = vec3(sin(aSeed * 2.7) * 2.2, 1.4 + cos(aSeed * 1.9) * 1.1, cos(aSeed * 3.1) * 1.8);
-              p += drift * uHover;
-            }
-
-            vec4 mv = modelViewMatrix * vec4(p, 1.0);
-            float dist = -mv.z;
-
-            // Depth-of-field blur factor (foreground & far background soft bokeh like video)
-            float nearBlur = smoothstep(7.5, 2.2, dist);
-            float farBlur = smoothstep(26.0, 52.0, dist);
-            vBlur = clamp(max(nearBlur, farBlur) + uHover * 0.65, 0.0, 1.0);
-
-            float bloomGrow = smoothstep(54.0, 7.0, dist);
-            float nearClip = smoothstep(1.4, 3.6, dist);
-            float farClip = 1.0 - smoothstep(38.0, 62.0, dist);
-
-            vec4 proj = projectionMatrix * mv;
-            vec2 ndc = proj.xy / max(proj.w, 0.0001);
-
-            // Smooth desktop cursor repulsion
-            vec2 diff = ndc - uMouse;
-            diff.x *= 1.45;
-            float mDist = length(diff);
-            float mForce = smoothstep(0.32, 0.0, mDist);
-            if (mForce > 0.001) {
-              proj.xy += normalize(diff + vec2(0.0001)) * mForce * 0.16 * proj.w;
-            }
-
-            vAlpha = nearClip * farClip * (0.45 + bloomGrow * 0.55) * (1.0 - nearBlur * 0.45);
-            float baseSz = (aKind > 0.5 ? 46.0 : 54.0) * aScale * (0.35 + bloomGrow * 0.85) * (1.0 + nearBlur * 0.65);
-            gl_PointSize = clamp((baseSz * uDpr) / max(dist * 0.24, 0.85), 2.0, 96.0);
-            gl_Position = proj;
+      // 1) Dark-greenish monochrome fern / grass cluster (forms the lush ground carpet)
+      const fernSprite = createSprite(128, (g, r) => {
+        g.strokeStyle = 'rgba(135, 138, 126, 0.35)';
+        g.lineWidth = 1.6;
+        for (let b = -1; b <= 1; b++) {
+          g.save();
+          g.rotate(b * 0.42);
+          g.beginPath();
+          g.moveTo(0, r * 0.7);
+          g.quadraticCurveTo(b * 8, 0, 0, -r * 0.78);
+          g.stroke();
+          for (let y = r * 0.45; y > -r * 0.65; y -= 9) {
+            const w = (1 - Math.abs(y) / (r * 0.8)) * 18 + 4;
+            g.fillStyle = 'rgba(110, 114, 102, 0.32)';
+            g.beginPath();
+            g.ellipse(-w * 0.55, y, w * 0.55, 2.8, -0.3, 0, Math.PI * 2);
+            g.ellipse(w * 0.55, y - 2, w * 0.55, 2.8, 0.3, 0, Math.PI * 2);
+            g.fill();
           }
-        `,
-        fragmentShader: `
-          uniform sampler2D uBlossom;
-          uniform sampler2D uFern;
-          uniform sampler2D uBokeh;
-
-          varying vec3 vColor;
-          varying float vAlpha;
-          varying float vKind;
-          varying float vBlur;
-          varying float vHover;
-
-          void main() {
-            vec4 sharpTex = vKind > 0.5 ? texture2D(uFern, gl_PointCoord) : texture2D(uBlossom, gl_PointCoord);
-            vec4 softTex = texture2D(uBokeh, gl_PointCoord);
-            vec4 tex = mix(sharpTex, softTex, vBlur * 0.85);
-
-            if (tex.a < 0.02) discard;
-
-            vec3 lumColor = mix(vColor, vec3(1.0, 0.98, 0.92), vHover * 0.6);
-            gl_FragColor = vec4(lumColor, tex.a * vAlpha);
-          }
-        `,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.NormalBlending
+          g.restore();
+        }
       });
 
-      const points = new THREE.Points(geo, mat);
-      points.frustumCulled = false;
-      scene.add(points);
+      // 2) Sharp 5-petal wildflower cluster (cream / ivory)
+      const sharpFlowerSprite = createSprite(96, (g, r) => {
+        const halo = g.createRadialGradient(0, 0, 2, 0, 0, r * 0.9);
+        halo.addColorStop(0, 'rgba(245, 239, 226, 0.25)');
+        halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        g.fillStyle = halo;
+        g.beginPath(); g.arc(0, 0, r * 0.9, 0, Math.PI * 2); g.fill();
 
-      // Smooth damped camera state (zero jitter)
-      let progress = 0.04;
-      let targetVel = 0;
-      let currentVel = 0;
-      let hoverVal = 0;
+        for (let i = 0; i < 5; i++) {
+          g.save();
+          g.rotate((i * Math.PI * 2) / 5);
+          const pg = g.createLinearGradient(0, 0, 0, -r * 0.62);
+          pg.addColorStop(0, 'rgba(215, 208, 194, 0.95)');
+          pg.addColorStop(1, 'rgba(255, 252, 245, 0.9)');
+          g.fillStyle = pg;
+          g.beginPath();
+          g.moveTo(0, -2);
+          g.bezierCurveTo(-10, -12, -8, -r * 0.58, 0, -r * 0.64);
+          g.bezierCurveTo(8, -r * 0.58, 10, -12, 0, -2);
+          g.fill();
+          g.restore();
+        }
+        g.fillStyle = '#fffdf8';
+        g.beginPath(); g.arc(0, 0, 4.2, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#2a2822';
+        g.beginPath(); g.arc(0, 0, 1.8, 0, Math.PI * 2); g.fill();
+      });
+
+      // 3) Soft out-of-focus foreground/background bokeh flower
+      const bokehFlowerSprite = createSprite(110, (g, r) => {
+        const grad = g.createRadialGradient(0, 0, 2, 0, 0, r * 0.85);
+        grad.addColorStop(0, 'rgba(245, 239, 226, 0.42)');
+        grad.addColorStop(0.55, 'rgba(230, 224, 210, 0.16)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        g.fillStyle = grad;
+        g.beginPath(); g.arc(0, 0, r * 0.85, 0, Math.PI * 2); g.fill();
+      });
+
+      // 4) Firefly orb (used when hovering the arrow button, matching 00:02 & 00:09 in video)
+      const fireflySprite = createSprite(64, (g, r) => {
+        const grad = g.createRadialGradient(0, 0, 0, 0, 0, r * 0.9);
+        grad.addColorStop(0, 'rgba(255, 253, 246, 1)');
+        grad.addColorStop(0.28, 'rgba(245, 239, 226, 0.65)');
+        grad.addColorStop(0.65, 'rgba(245, 239, 226, 0.14)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        g.fillStyle = grad;
+        g.beginPath(); g.arc(0, 0, r * 0.9, 0, Math.PI * 2); g.fill();
+      });
+
+      // Build meadow clumps (clustered realistically like natural wildflower patches on video)
+      let items = [];
+      let fireflies = [];
+
+      function buildMeadow() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        items = [];
+        const clumpCount = isMobile ? 26 : 48;
+
+        for (let c = 0; c < clumpCount; c++) {
+          const cx = Math.random() * W;
+          const cy = Math.random() * H;
+          // Depth band: 0 = far/blurred, 0.5 = sharp middle ground, 1 = close foreground bokeh
+          const depth = Math.random();
+          const isBokeh = depth < 0.25 || depth > 0.82;
+
+          // Foliage bed under each flower patch
+          const leavesInClump = isMobile ? 4 : 6;
+          for (let l = 0; l < leavesInClump; l++) {
+            items.push({
+              type: 'fern',
+              x: cx + (Math.random() - 0.5) * 95,
+              y: cy + (Math.random() - 0.5) * 75,
+              scale: (0.65 + depth * 0.65) * (0.8 + Math.random() * 0.5),
+              rot: Math.random() * Math.PI * 2,
+              phase: Math.random() * Math.PI * 2,
+              alpha: isBokeh ? 0.35 : 0.72,
+              depth
+            });
+          }
+
+          // Blossoms clustered naturally inside the patch
+          const flowersInClump = isMobile ? 5 : 9;
+          for (let f = 0; f < flowersInClump; f++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.pow(Math.random(), 0.7) * 68;
+            items.push({
+              type: isBokeh ? 'bokeh' : 'flower',
+              x: cx + Math.cos(angle) * dist,
+              y: cy + Math.sin(angle) * dist * 0.78,
+              scale: isBokeh ? (0.85 + depth * 0.9) : (0.42 + depth * 0.52),
+              rot: Math.random() * Math.PI * 2,
+              phase: Math.random() * Math.PI * 2,
+              alpha: isBokeh ? 0.55 : (0.65 + Math.random() * 0.35),
+              depth
+            });
+          }
+        }
+
+        // Sort back-to-front by depth so foreground naturally overlaps background
+        items.sort((a, b) => a.depth - b.depth);
+
+        // Sparse floating fireflies for the hover state
+        fireflies = [];
+        const ffCount = isMobile ? 45 : 85;
+        for (let i = 0; i < ffCount; i++) {
+          fireflies.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -0.15 - Math.random() * 0.35,
+            scale: 0.35 + Math.random() * 0.85,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      buildMeadow();
+      window.addEventListener('resize', buildMeadow);
+
+      // Gentle camera drift + mouse parallax (calm, zero jitter)
+      let driftY = 0;
+      let scrollBoost = 0;
+      let hoverMix = 0;
       let targetHover = 0;
-      const mouseTarget = new THREE.Vector2(99, 99);
-      const mouseSmooth = new THREE.Vector2(99, 99);
-      const tiltSmooth = new THREE.Vector2(0, 0);
+      let mouseX = 0, mouseY = 0;
+      let smoothMX = 0, smoothMY = 0;
 
-      // Desktop-only subtle cursor interaction (prevents touch jump on phones)
       window.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
-        mouseTarget.x = (e.clientX / width) * 2 - 1;
-        mouseTarget.y = -(e.clientY / height) * 2 + 1;
+        mouseX = (e.clientX / W - 0.5) * 28;
+        mouseY = (e.clientY / H - 0.5) * 20;
       }, { passive: true });
 
-      window.addEventListener('pointerleave', () => {
-        mouseTarget.set(99, 99);
-      });
-
-      // Gentle wheel glide when inside hero
       window.addEventListener('wheel', (e) => {
-        if (window.scrollY < height * 0.6) {
-          targetVel += e.deltaY * 0.000008;
+        if (window.scrollY < H * 0.5) {
+          scrollBoost += e.deltaY * 0.012;
         }
       }, { passive: true });
 
-      const goEl = document.getElementById('go');
-      goEl.addEventListener('pointerenter', (e) => {
+      const goBtn = document.getElementById('go');
+      goBtn.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'mouse') {
           targetHover = 1;
           setAmbientMuffle(true);
         }
       });
-      goEl.addEventListener('pointerleave', () => {
+      goBtn.addEventListener('pointerleave', () => {
         targetHover = 0;
         setAmbientMuffle(false);
       });
 
-      window.addEventListener('resize', () => {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        renderer.setSize(width, height);
-      });
+      let lastT = performance.now();
+      let firstRendered = false;
 
-      const clock = new THREE.Clock();
-      let firstFrame = false;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = Math.min((now - lastT) / 1000, 0.05);
+        lastT = now;
+        const t = now * 0.001;
 
-      function renderLoop() {
-        requestAnimationFrame(renderLoop);
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
+        // Smooth transitions
+        hoverMix += (targetHover - hoverMix) * Math.min(1, dt * 3.5);
+        smoothMX += (mouseX - smoothMX) * 0.04;
+        smoothMY += (mouseY - smoothMY) * 0.04;
 
-        hoverVal += (targetHover - hoverVal) * Math.min(1, dt * 3.0);
-        currentVel += (targetVel - currentVel) * 0.08;
-        targetVel *= 0.88;
+        // Very slow, steady glide over the meadow (pauses smoothly when hovering arrow)
+        const moveScale = 1 - hoverMix * 0.92;
+        driftY += (9 * dt + scrollBoost * dt * 12) * moveScale;
+        scrollBoost *= 0.9;
 
-        const cruise = (0.00014 + currentVel) * (1.0 - hoverVal * 0.95);
-        progress = (progress + cruise) % 1;
-        if (progress < 0) progress += 1;
+        // Clear background
+        ctx.fillStyle = '#050504';
+        ctx.fillRect(0, 0, W, H);
 
-        const camPos = curve.getPointAt(progress);
-        const lookPos = curve.getPointAt((progress + 0.04) % 1);
+        // Draw meadow carpet (fades down to dim embers when hoverMix -> 1)
+        const meadowAlpha = 1 - hoverMix * 0.88;
+        if (meadowAlpha > 0.02) {
+          const pad = 110;
+          const wrapW = W + pad * 2;
+          const wrapH = H + pad * 2;
 
-        rig.position.set(camPos.x, camPos.y, camPos.z);
-        rig.lookAt(lookPos.x, lookPos.y - 0.55, lookPos.z);
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            const parallax = 0.35 + it.depth * 0.85;
+            // Subtle breathing sway (very slow, calm breeze)
+            const swayX = Math.sin(t * 0.7 + it.phase) * 2.2 * parallax;
+            const swayY = Math.cos(t * 0.6 + it.phase) * 1.5 * parallax;
 
-        // Smooth mouse interpolation
-        if (mouseTarget.x < 10) {
-          mouseSmooth.lerp(mouseTarget, 0.08);
-          tiltSmooth.x += (mouseTarget.x * 0.04 - tiltSmooth.x) * 0.04;
-          tiltSmooth.y += (mouseTarget.y * 0.03 - tiltSmooth.y) * 0.04;
-        } else {
-          mouseSmooth.set(99, 99);
-          tiltSmooth.x *= 0.95;
-          tiltSmooth.y *= 0.95;
+            let px = ((it.x - smoothMX * parallax + swayX + pad) % wrapW + wrapW) % wrapW - pad;
+            let py = ((it.y + driftY * parallax - smoothMY * parallax + swayY + pad) % wrapH + wrapH) % wrapH - pad;
+
+            ctx.save();
+            ctx.globalAlpha = it.alpha * meadowAlpha;
+            ctx.translate(px, py);
+            ctx.rotate(it.rot + Math.sin(t * 0.5 + it.phase) * 0.04);
+
+            const sprite = it.type === 'fern'
+              ? fernSprite
+              : (it.type === 'bokeh' ? bokehFlowerSprite : sharpFlowerSprite);
+            const sz = sprite.width * it.scale;
+            ctx.drawImage(sprite, -sz / 2, -sz / 2, sz, sz);
+            ctx.restore();
+          }
         }
 
-        camera.rotation.y = -tiltSmooth.x;
-        camera.rotation.x = tiltSmooth.y;
+        // Draw luminous firefly particles (become prominent on arrow hover, subtle otherwise)
+        const ffBaseAlpha = 0.14 + hoverMix * 0.86;
+        for (let i = 0; i < fireflies.length; i++) {
+          const f = fireflies[i];
+          f.x = (f.x + f.vx + W) % W;
+          f.y = (f.y + f.vy * (0.4 + hoverMix * 1.2) + H) % H;
+          const twinkle = 0.55 + 0.45 * Math.sin(t * 1.8 + f.phase);
 
-        mat.uniforms.uTime.value = elapsed;
-        mat.uniforms.uCamZ.value = camPos.z;
-        mat.uniforms.uMouse.value.copy(mouseSmooth);
-        mat.uniforms.uHover.value = hoverVal;
+          ctx.save();
+          ctx.globalAlpha = ffBaseAlpha * twinkle;
+          const sz = 46 * f.scale * (0.7 + hoverMix * 0.5);
+          ctx.drawImage(fireflySprite, f.x - sz / 2, f.y - sz / 2, sz, sz);
+          ctx.restore();
+        }
 
-        renderer.render(scene, camera);
-        if (!firstFrame) {
-          firstFrame = true;
+        if (!firstRendered) {
+          firstRendered = true;
           revealPage();
         }
       }
-      renderLoop();
-    }
 
-    // Load Three.js with fallback CDN
-    (function loadThree() {
-      const urls = [
-        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r154/three.min.js',
-        'https://unpkg.com/three@0.154.0/build/three.min.js'
-      ];
-      let idx = 0;
-      function next() {
-        if (window.THREE) { initBotanicalValley(); return; }
-        if (idx >= urls.length) { revealPage(); return; }
-        const s = document.createElement('script');
-        s.src = urls[idx++];
-        s.async = true;
-        s.onload = initBotanicalValley;
-        s.onerror = next;
-        document.head.appendChild(s);
-      }
-      next();
+      requestAnimationFrame(frame);
     })();
 
     // =======================================================================
-    // AMBIENT AUDIO (Low-Pass Muffle on Hover)
+    // 3. AMBIENT AUDIO (Low-Pass Muffle on Hover)
     // =======================================================================
     let aCtx = null, aGain = null, aFilter = null, aPlaying = false;
     document.getElementById('sound').addEventListener('click', function () {
@@ -1507,7 +1361,7 @@
         aCtx = new AC();
         aFilter = aCtx.createBiquadFilter();
         aFilter.type = 'lowpass';
-        aFilter.frequency.value = 1100;
+        aFilter.frequency.value = 1050;
         aGain = aCtx.createGain();
         aGain.gain.value = 0.0001;
 
@@ -1528,17 +1382,17 @@
       aPlaying = !aPlaying;
       aGain.gain.setTargetAtTime(aPlaying ? 0.32 : 0.0001, aCtx.currentTime, 0.35);
       this.setAttribute('aria-pressed', String(aPlaying));
-      showToast(aPlaying ? 'Звук долины включён' : 'Звук выключен');
+      showToast(aPlaying ? 'Звук поляны включён' : 'Звук выключен');
     });
 
     function setAmbientMuffle(muffled) {
       if (aFilter && aCtx) {
-        aFilter.frequency.setTargetAtTime(muffled ? 250 : 1100, aCtx.currentTime, 0.25);
+        aFilter.frequency.setTargetAtTime(muffled ? 250 : 1050, aCtx.currentTime, 0.25);
       }
     }
 
     // =======================================================================
-    // PORTFOLIO FILTERS & INTERACTIVE SANDBOXES
+    // 4. PORTFOLIO FILTERS, SANDBOXES, CALCULATOR & BRIEF
     // =======================================================================
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1551,7 +1405,6 @@
       });
     });
 
-    // Pocket Garden Demo
     let pgGrowth = 25, pgCoins = 120;
     function pgWater() {
       pgGrowth = Math.min(100, pgGrowth + 25);
@@ -1574,7 +1427,6 @@
       document.getElementById('pg-plant').style.transform = `scale(${(0.9 + (pgGrowth / 100) * 0.22).toFixed(2)})`;
     }
 
-    // HashFarm Demo
     let hfPower = 148.0, hfCoins = 0.0512, hfLvl = 3;
     setInterval(() => {
       hfCoins += hfPower * 0.000001;
@@ -1588,7 +1440,6 @@
       document.getElementById('hf-lvl').textContent = 'LVL ' + hfLvl;
     }
 
-    // BioCard Theme Switch
     function setBioTheme(mode) {
       const el = document.getElementById('biocard-preview');
       if (mode === 'light') {
@@ -1600,7 +1451,6 @@
       }
     }
 
-    // Bot Terminal Demo
     function runBotCmd(cmd) {
       const out = document.getElementById('bot-output');
       if (cmd === '/shop') out.innerHTML = '&gt; Каталог открыт: <strong>14 цифровых товаров</strong> · Автовыдача 24/7.';
@@ -1608,7 +1458,6 @@
       else out.innerHTML = '&gt; Админ-панель: <strong>+48 заказов</strong> за сегодня · Конверсия 14.2%.';
     }
 
-    // Calculator
     const chips = document.querySelectorAll('#calc-chips .chip');
     chips.forEach((c) => {
       c.addEventListener('click', () => {
