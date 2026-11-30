@@ -1,584 +1,2097 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Always Studio — Digital Architecture & Mini Apps</title>
-<meta name="description" content="Always Studio. Сайты, Telegram Mini Apps, боты и цифровые продукты.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --u:min(calc(100vw/1600),calc(100vh/900));
-  --cream:#f5efe2;
-  --cream-dim:rgba(245,239,226,.55);
-  --cream-line:rgba(245,239,226,.16);
-  --dark:#11110f;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden;color:var(--cream);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit;background:none;border:0;outline:none}
-button{cursor:pointer}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover" />
+  <title>Always Studio — Сайты, Telegram-боты и Mini Apps</title>
+  <meta name="description" content="Always Studio — цифровая студия полного цикла. Сайты, Telegram-боты и Mini Apps. Создаём цифровые продукты под ключ." />
 
-/* 3D Canvas */
-#valley{position:fixed;inset:0;z-index:0}
-#valley canvas{display:block;width:100%!important;height:100%!important}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(0,0,0,.78) 100%)}
+  <!-- Fonts: Antonio (Condensed Display) & Manrope (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
 
-/* UI Layer */
-.ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-.ui.on{opacity:1}
-.ui a,.ui button,.ui .interactive{pointer-events:auto}
+  <style>
+    :root {
+      --u: min(calc(100vw / 1600), calc(100vh / 900));
+      --cream: #f5efe2;
+      --ink: #151510;
+      --void: #000000;
+      --glass: rgba(10, 10, 8, 0.84);
+      --border: rgba(245, 239, 226, 0.16);
+    }
 
-header{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(24*var(--u)) calc(44*var(--u)) 0;z-index:5}
-.logo{font-size:calc(25*var(--u));font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--cream);display:inline-block}
-nav{display:flex;align-items:center;gap:calc(38*var(--u));font-size:calc(13.5*var(--u));font-weight:500;letter-spacing:.16em;text-transform:uppercase}
-nav button:not(.pill){transition:opacity .2s;text-transform:uppercase;letter-spacing:.16em}
-nav button:not(.pill):hover{opacity:.6}
-.pill{display:inline-flex;align-items:center;height:calc(44*var(--u));padding:0 calc(24*var(--u));border-radius:99px;background:var(--cream);color:var(--dark);font-weight:600;transition:transform .25s,box-shadow .25s}
-.pill:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,239,226,.22)}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* Hero */
-.hero{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .5s ease,transform .5s ease}
-.hero.hidden{opacity:0;pointer-events:none;transform:translateY(-52%)}
-h1{font:400 calc(152*var(--u))/.92 Antonio,"Arial Narrow",sans-serif;letter-spacing:-.012em;white-space:nowrap;text-transform:uppercase}
-.cap{margin-top:calc(42*var(--u));font-size:calc(19*var(--u));line-height:1.35;color:rgba(245,239,226,.85)}
-.go{display:grid;place-items:center;margin-top:calc(32*var(--u));width:calc(58*var(--u));height:calc(58*var(--u));border:1.5px solid var(--cream);border-radius:50%;transition:background .3s,color .3s,transform .3s}
-.go:hover{background:var(--cream);color:var(--dark);transform:scale(1.06)}
-.go svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      background: var(--void);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
 
-/* Bottom Corner */
-.corner{position:absolute;right:calc(44*var(--u));bottom:calc(40*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));font-size:calc(12*var(--u));font-weight:500;letter-spacing:.16em;text-transform:uppercase;z-index:5}
-.corner i{width:1px;height:calc(24*var(--u));background:rgba(245,239,226,.35)}
-.sound{display:grid;place-items:center;width:calc(28*var(--u));height:calc(28*var(--u))}
-.sound svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.sound .w{transition:opacity .3s}
-.sound[aria-pressed=false] .w{opacity:0}
-.sound[aria-pressed=true] .x{opacity:0}
+    body {
+      color: var(--cream);
+      font-family: Manrope, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Studio Drawer / Overlay Panels */
-.panel{position:fixed;inset:0;z-index:4;background:rgba(8,8,7,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;padding:calc(100*var(--u)) calc(44*var(--u)) calc(44*var(--u));opacity:0;pointer-events:none;transition:opacity .45s ease;overflow-y:auto}
-.panel.open{opacity:1;pointer-events:auto}
-.panel-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--cream-line);padding-bottom:20px;margin-bottom:28px}
-.panel-title{font:400 clamp(38px,5vw,64px)/.95 Antonio,sans-serif;text-transform:uppercase}
-.close-btn{padding:10px 20px;border:1px solid var(--cream-line);border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
-.close-btn:hover{background:var(--cream);color:var(--dark)}
+    ::selection {
+      background: var(--cream);
+      color: var(--ink);
+    }
 
-/* Grid & Cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px}
-.card{border:1px solid var(--cream-line);background:rgba(245,239,226,.03);border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .25s,background .25s}
-.card:hover{border-color:rgba(245,239,226,.45);background:rgba(245,239,226,.06)}
-.tag{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-dim)}
-.card h3{font-size:20px;font-weight:500;margin-top:4px}
-.card p{font-size:14px;line-height:1.5;color:rgba(245,239,226,.75)}
-.demo-box{background:rgba(0,0,0,.5);border:1px solid var(--cream-line);border-radius:10px;padding:12px;font-size:13px}
-.mini-btn{padding:7px 14px;border-radius:99px;border:1px solid var(--cream);font-size:12px;transition:background .2s,color .2s}
-.mini-btn:hover,.mini-btn.active{background:var(--cream);color:var(--dark)}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* Calc & Contacts */
-.calc-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.total-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px;border:1px solid var(--cream-line);border-radius:16px;background:rgba(245,239,226,.05)}
-.price-val{font:400 36px/1 Antonio,sans-serif}
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+    }
 
-/* Loader */
-.loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#000;transition:opacity .8s ease;pointer-events:none}
-.loader.gone{opacity:0}
-.loader span{width:9px;height:9px;border-radius:50%;background:var(--cream);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(.4);opacity:.35}}
+    button {
+      cursor: pointer;
+    }
 
-@media (max-width:820px){
-  :root{--u:1px}
-  header{padding:18px 18px 0}
-  nav button:not(.pill){display:none}
-  .pill{height:40px;padding:0 18px;font-size:12px}
-  .hero{left:20px;right:20px}
-  h1{font-size:clamp(58px,17vw,92px);white-space:normal}
-  .cap{font-size:16px;margin-top:26px}
-  .corner{left:20px;right:20px;bottom:26px;justify-content:center;font-size:11px}
-  .panel{padding:84px 18px 32px}
-}
-</style>
+    /* Fixed 3D Valley Container */
+    #valley {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    .js-canvas-container {
+      position: absolute;
+      inset: 0;
+    }
+
+    .js-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Subtle CRT/Film Vignette & Split-RGB Atmosphere Overlay */
+    .valley-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(0, 0, 0, 0.72) 100%);
+      transition: opacity 0.6s ease;
+    }
+
+    /* Main Hero UI Layer (exact Fernhollow layout & reveal) */
+    .ui {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .ui.on {
+      opacity: 1;
+    }
+
+    .ui a,
+    .ui button {
+      pointer-events: auto;
+    }
+
+    /* Header: 24u top, 44u sides */
+    header {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(24 * var(--u) + env(safe-area-inset-top, 0px)) calc(44 * var(--u)) 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    header.on {
+      opacity: 1;
+    }
+
+    header a,
+    header button {
+      pointer-events: auto;
+    }
+
+    .logo {
+      font-size: calc(26 * var(--u));
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+    }
+
+    .logo-dot {
+      width: calc(6 * var(--u));
+      height: calc(6 * var(--u));
+      min-width: 5px;
+      min-height: 5px;
+      border-radius: 50%;
+      background: var(--cream);
+      opacity: 0.7;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: calc(44 * var(--u));
+      font-size: calc(14.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    nav button.nav-link {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: opacity 0.2s;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    nav button.nav-link:hover,
+    nav button.nav-link.active {
+      opacity: 0.65;
+    }
+
+    nav button.nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--cream);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(46 * var(--u));
+      padding: 0 calc(26 * var(--u));
+      border-radius: 99px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: calc(14.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .pill:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    /* Centered Hero Block */
+    .hero {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-46%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .ui.drawer-open .hero {
+      opacity: 0;
+      transform: translateY(-52%) scale(0.97);
+      pointer-events: none;
+    }
+
+    h1 {
+      font: 400 calc(158 * var(--u)) / 0.92 Antonio, "Arial Narrow", sans-serif;
+      letter-spacing: -0.012em;
+      white-space: nowrap;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.85);
+    }
+
+    .cap {
+      margin-top: calc(48 * var(--u));
+      font-size: calc(20 * var(--u));
+      line-height: 1.35;
+      color: rgba(245, 239, 226, 0.9);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .go {
+      display: grid;
+      place-items: center;
+      margin-top: calc(34 * var(--u));
+      width: calc(58 * var(--u));
+      height: calc(58 * var(--u));
+      border: 1.5px solid var(--cream);
+      border-radius: 50%;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+
+    .go:hover {
+      background: var(--cream);
+      color: var(--ink);
+      transform: scale(1.04);
+    }
+
+    .go svg {
+      width: calc(22 * var(--u));
+      height: calc(22 * var(--u));
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-Left Studio Meta Stamp */
+    .corner-left {
+      position: fixed;
+      left: calc(44 * var(--u));
+      bottom: calc(44 * var(--u) + env(safe-area-inset-bottom, 0px));
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: calc(14 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 226, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .corner-left.on {
+      opacity: 1;
+    }
+
+    /* Bottom-Right Corner HUD (Exact Fernhollow spec) */
+    .corner {
+      position: fixed;
+      right: calc(44 * var(--u));
+      bottom: calc(44 * var(--u) + env(safe-area-inset-bottom, 0px));
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: calc(18 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .corner.on {
+      opacity: 1;
+    }
+
+    .corner button {
+      pointer-events: auto;
+    }
+
+    .corner i {
+      width: 1px;
+      height: calc(26 * var(--u));
+      background: rgba(245, 239, 226, 0.45);
+    }
+
+    .sound {
+      display: grid;
+      place-items: center;
+      width: calc(28 * var(--u));
+      height: calc(28 * var(--u));
+    }
+
+    .sound svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sound .w {
+      transition: opacity 0.3s;
+    }
+
+    .sound[aria-pressed="false"] .w {
+      opacity: 0;
+    }
+
+    .sound[aria-pressed="true"] .x {
+      opacity: 0;
+    }
+
+    /* Loader */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      background: #000;
+      transition: opacity 1s ease;
+      pointer-events: none;
+    }
+
+    .loader.gone {
+      opacity: 0;
+    }
+
+    .loader span {
+      width: calc(9 * var(--u));
+      height: calc(9 * var(--u));
+      min-width: 6px;
+      min-height: 6px;
+      border-radius: 50%;
+      background: var(--cream);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(0.4);
+        opacity: 0.4;
+      }
+    }
+
+    /* ===================================================================== */
+    /* STUDIO OVERLAY DRAWER (Work, Services, Process, Contacts)             */
+    /* ===================================================================== */
+    .studio-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      padding: calc(104 * var(--u) + env(safe-area-inset-top, 0px)) calc(44 * var(--u)) calc(96 * var(--u) + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .studio-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .studio-drawer::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .studio-drawer::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .studio-drawer::-webkit-scrollbar-thumb {
+      background: rgba(245, 239, 226, 0.25);
+      border-radius: 99px;
+    }
+
+    .drawer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .drawer-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 226, 0.75);
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--cream);
+      color: var(--cream);
+    }
+
+    .tab-btn.active {
+      background: var(--cream);
+      color: var(--ink);
+      border-color: var(--cream);
+    }
+
+    .close-drawer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .close-drawer-btn:hover {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .section-panel {
+      display: none;
+      animation: panelFade 0.35s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-header {
+      margin-bottom: 28px;
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 226, 0.55);
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-family: Antonio, "Arial Narrow", sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    /* Grid Layouts inside Drawer */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(16, 16, 14, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 239, 226, 0.42);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 226, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--cream);
+    }
+
+    .sandbox-box {
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sandbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(245, 239, 226, 0.6);
+      margin-bottom: 12px;
+    }
+
+    .mini-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .mini-btn:hover {
+      opacity: 0.85;
+    }
+
+    .mini-btn-ghost {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+
+    .mini-btn-ghost:hover {
+      border-color: var(--cream);
+    }
+
+    .card-title {
+      font-family: Antonio, "Arial Narrow", sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(245, 239, 226, 0.72);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(245, 239, 226, 0.6);
+    }
+
+    /* Configurator & Forms */
+    .cfg-box {
+      margin-top: 24px;
+      background: rgba(16, 16, 14, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cfg-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .cfg-chip {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: rgba(245, 239, 226, 0.8);
+      transition: all 0.2s;
+    }
+
+    .cfg-chip.active {
+      background: var(--cream);
+      color: var(--ink);
+      border-color: var(--cream);
+      font-weight: 500;
+    }
+
+    .cfg-summary {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 24px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 226, 0.65);
+      margin-bottom: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      color: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-input:focus {
+      border-color: var(--cream);
+    }
+
+    .contact-row {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(24px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 30;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    /* ===================================================================== */
+    /* PHONES & TABLETS (820px and below — exact Fernhollow responsive spec) */
+    /* ===================================================================== */
+    @media (max-width: 820px) {
+      :root {
+        --u: 1px;
+      }
+
+      header {
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 0;
+      }
+
+      nav button.nav-link {
+        display: none;
+      }
+
+      .pill {
+        height: 40px;
+        padding: 0 18px;
+        font-size: 12px;
+      }
+
+      .hero {
+        left: 20px;
+        right: 20px;
+      }
+
+      h1 {
+        font-size: clamp(64px, 19vw, 96px);
+        white-space: normal;
+      }
+
+      .cap {
+        font-size: 17px;
+      }
+
+      .corner-left {
+        display: none;
+      }
+
+      .corner {
+        left: 20px;
+        right: 20px;
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        justify-content: center;
+        font-size: 11px;
+      }
+
+      .studio-drawer {
+        padding: calc(84px + env(safe-area-inset-top, 0px)) 18px calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .grid-2,
+      .grid-4,
+      .cfg-box,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader span {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div id="valley" aria-hidden="true"></div>
-<div class="vignette"></div>
+  <!-- 3D Night Flower Valley Container -->
+  <div id="valley" aria-hidden="true">
+    <div class="js-canvas-container" id="canvas-container"></div>
+  </div>
+  <div class="valley-vignette" aria-hidden="true"></div>
 
-<div class="ui" id="ui">
-  <header>
-    <a class="logo" href="#" id="homeBtn"><span class="logo-dot"></span>Always Studio</a>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Скопировано</div>
+
+  <!-- Fixed Header (Always Studio) -->
+  <header id="header">
+    <a class="logo" href="#top" id="logo-home" aria-label="Always Studio">
+      <span>Always Studio</span>
+      <span class="logo-dot"></span>
+    </a>
     <nav aria-label="Main">
-      <button data-open="work">Проекты</button>
-      <button data-open="services">Услуги</button>
-      <button data-open="process">Этапы</button>
-      <button class="pill" data-open="contact">Обсудить проект</button>
+      <button type="button" class="nav-link" data-open-section="work">Кейсы</button>
+      <button type="button" class="nav-link" data-open-section="services">Услуги</button>
+      <button type="button" class="nav-link" data-open-section="process">Процесс</button>
+      <button type="button" class="pill" data-open-section="contact">Обсудить проект</button>
     </nav>
   </header>
 
-  <section class="hero" id="hero">
-    <h1>Always Studio.</h1>
-    <p class="cap">Сайты, Telegram Mini Apps и боты.<br>Проектируем цифровые продукты под ключ.</p>
-    <button class="go" id="go" aria-label="Открыть проекты">
-      <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-    </button>
-  </section>
+  <!-- Centered Hero Layer -->
+  <div class="ui" id="ui">
+    <section class="hero">
+      <h1>Always Studio.</h1>
+      <p class="cap">Сайты, Telegram-боты и Mini Apps.<br />Создаём цифровые продукты под ключ.</p>
+      <button type="button" class="go" id="go" aria-label="Открыть кейсы и услуги">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 12h16M14 6l6 6-6 6" />
+        </svg>
+      </button>
+    </section>
+  </div>
 
-  <div class="corner">
-    <span id="scrollHint">Скролл или свайп</span><i></i>
-    <button class="sound" id="sound" aria-pressed="false" aria-label="Звук">
+  <!-- Bottom-Left Studio Signature -->
+  <div class="corner-left" id="corner-left">
+    <span>DIGITAL PRODUCT STUDIO</span>
+    <span>//</span>
+    <span>TG: @ALWAYSSOWDEV</span>
+  </div>
+
+  <!-- Bottom-Right HUD: Scroll to wander + Sound Toggle -->
+  <div class="corner" id="corner">
+    <span>Scroll to wander</span>
+    <i></i>
+    <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ambient sound">
       <svg viewBox="0 0 24 24">
-        <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/>
-        <path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
-        <path class="x" d="m16 10 4 4m0-4-4 4"/>
+        <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z" />
+        <path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+        <path class="x" d="m16 10 4 4m0-4-4 4" />
       </svg>
     </button>
   </div>
-</div>
 
-<!-- WORK PANEL -->
-<div class="panel" id="panel-work">
-  <div class="panel-head">
-    <div>
-      <div class="tag">Портфолио & Интерактивные стенды</div>
-      <h2 class="panel-title">Проекты Always Studio</h2>
-    </div>
-    <button class="close-btn" data-close>Закрыть ✕</button>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <div class="tag">Telegram Mini App • Idle Game</div>
-        <h3>Pocket Garden</h3>
-        <p>Интерактивная ферма в Telegram с динамической погодой, магазином инвентаря и таблицей лидеров в реальном времени.</p>
+  <!-- ===================================================================== -->
+  <!-- STUDIO OVERLAY DRAWER (Work, Services, Process, Contact)              -->
+  <!-- ===================================================================== -->
+  <div class="studio-drawer" id="studio-drawer" role="dialog" aria-modal="true" aria-label="Разделы Always Studio">
+    <div class="drawer-inner">
+      <!-- Drawer Navigation Bar -->
+      <div class="drawer-topbar">
+        <div class="drawer-tabs">
+          <button type="button" class="tab-btn active" data-tab="work">01. Кейсы</button>
+          <button type="button" class="tab-btn" data-tab="services">02. Услуги и цены</button>
+          <button type="button" class="tab-btn" data-tab="process">03. Схема работы</button>
+          <button type="button" class="tab-btn" data-tab="contact">04. Контакты</button>
+        </div>
+        <button type="button" class="close-drawer-btn" id="close-drawer">
+          <span>Вернуться в долину</span>
+          <span>✕</span>
+        </button>
       </div>
-      <div class="demo-box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span id="pg-stat">Урожай: 120 🪙 • Погода: Ясно</span>
-          <button class="mini-btn" id="pg-harvest">Собрать +25</button>
+
+      <!-- =============================================================== -->
+      <!-- PANEL 01: КЕЙСЫ (Interactive Examples)                          -->
+      <!-- =============================================================== -->
+      <div class="section-panel active" id="panel-work">
+        <div class="panel-header">
+          <div class="panel-eyebrow">01 // SELECTED WORK &amp; SANDBOXES</div>
+          <h2 class="panel-title">Интерактивные кейсы студии</h2>
+        </div>
+
+        <div class="grid-2">
+          <!-- Case 1: Pocket Garden -->
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span>TELEGRAM MINI APP</span>
+                <span class="badge">CANVAS + WEBAPP</span>
+              </div>
+
+              <div class="sandbox-box">
+                <div class="sandbox-top">
+                  <span>POCKET GARDEN // LIVE</span>
+                  <span id="garden-status" style="color: var(--cream);">РОСТОК · 28%</span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:14px;">
+                  <svg id="garden-svg" width="76" height="76" viewBox="0 0 100 100" fill="none" stroke="#f5efe2" stroke-width="1.6" style="transition: transform 0.4s ease;">
+                    <line x1="15" y1="86" x2="85" y2="86" stroke-opacity="0.4" />
+                    <path d="M50 86 Q50 68 50 56" stroke-linecap="round" />
+                    <path d="M50 72 C36 70 34 58 45 56 C48 56 50 64 50 72 Z" fill="rgba(245,239,226,0.12)" />
+                    <path d="M50 66 C64 64 66 52 55 50 C52 50 50 58 50 66 Z" fill="rgba(245,239,226,0.18)" />
+                    <circle id="garden-flower" cx="50" cy="44" r="5" fill="rgba(245,239,226,0.35)" />
+                  </svg>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="mini-btn" onclick="waterGarden()">+ Полить</button>
+                    <button type="button" class="mini-btn-ghost" onclick="resetGarden()">Сброс</button>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="card-title">Pocket Garden — Дзен-сад в Telegram</h3>
+              <p class="card-desc">
+                Медитативный симулятор выращивания растений внутри Telegram с процедурной генерацией кроны, сменой погоды и тактильным откликом Haptic Feedback.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Стек: HTML5 Canvas, JS, Telegram SDK</span>
+              <button type="button" class="mini-btn-ghost" onclick="prefillOrder('Telegram Mini App (по аналогии с Pocket Garden)')">Заказать аналог →</button>
+            </div>
+          </article>
+
+          <!-- Case 2: HashFarm -->
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span>GAMEFI &amp; TYCOON</span>
+                <span class="badge">REALTIME ENGINE</span>
+              </div>
+
+              <div class="sandbox-box">
+                <div class="sandbox-top">
+                  <span>HASHFARM // TELEMETRY</span>
+                  <span style="color: var(--cream);">● ONLINE</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                  <div style="padding:10px; border:1px solid var(--border); border-radius:8px;">
+                    <div style="font-size:10px; opacity:0.6;">ХЕШРЕЙТ</div>
+                    <div id="hf-rate" style="font-size:16px; font-weight:500; margin-top:2px;">148.0 TH/s</div>
+                  </div>
+                  <div style="padding:10px; border:1px solid var(--border); border-radius:8px;">
+                    <div style="font-size:10px; opacity:0.6;">ДОБЫТО</div>
+                    <div id="hf-bal" style="font-size:16px; font-weight:500; margin-top:2px;">0.0512 BTC</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <span style="font-size:11px; opacity:0.7;">Нагрузка: <strong id="hf-load">62%</strong></span>
+                  <button type="button" class="mini-btn" onclick="boostFarm()">Разгон +15 TH/s</button>
+                </div>
+              </div>
+
+              <h3 class="card-title">HashFarm: Mining Tycoon</h3>
+              <p class="card-desc">
+                Экономическая 2.5D стратегия в реальном времени с апгрейдом майнинг-стоек, расчётом энергопотребления, лидербордом и реферальной системой.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Стек: JS Engine, WebSockets, SQL</span>
+              <button type="button" class="mini-btn-ghost" onclick="prefillOrder('Игровой Mini App (по аналогии с HashFarm)')">Заказать аналог →</button>
+            </div>
+          </article>
+
+          <!-- Case 3: BioCard -->
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span>WEB PLATFORM</span>
+                <span class="badge">NO-CODE BUILDER</span>
+              </div>
+
+              <div class="sandbox-box">
+                <div class="sandbox-top">
+                  <span>BIOCARD // THEME SWITCH</span>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="mini-btn" onclick="setBioSkin('dark')">Night</button>
+                    <button type="button" class="mini-btn-ghost" onclick="setBioSkin('cream')">Cream</button>
+                  </div>
+                </div>
+                <div id="biocard-box" style="padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#080806; color:#f5efe2; display:flex; align-items:center; justify-content:space-between; transition:all 0.25s;">
+                  <div>
+                    <div style="font-weight:500; font-size:14px;">Always Studio // Founder</div>
+                    <div style="font-size:11px; opacity:0.65;">alwayssow-cell.github.io/always-studio</div>
+                  </div>
+                  <span style="font-size:12px; border:1px solid currentColor; padding:4px 10px; border-radius:99px;">Открыть ↗</span>
+                </div>
+              </div>
+
+              <h3 class="card-title">BioCard — Конструктор цифровых визиток</h3>
+              <p class="card-desc">
+                Веб-приложение для мгновенной сборки персональных мультиссылок и портфолио с кастомными скинами, аналитикой кликов и экспортом.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Стек: SPA, REST API, Adaptive UI</span>
+              <button type="button" class="mini-btn-ghost" onclick="prefillOrder('Веб-сервис / Визитка (по аналогии с BioCard)')">Заказать аналог →</button>
+            </div>
+          </article>
+
+          <!-- Case 4: LootFlow & Bots -->
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span>TELEGRAM BOT &amp; STORE</span>
+                <span class="badge">PYTHON / AIOGRAM</span>
+              </div>
+
+              <div class="sandbox-box">
+                <div class="sandbox-top">
+                  <span>BOT CONSOLE // INTERACTIVE</span>
+                  <span>PING 12ms</span>
+                </div>
+                <div id="bot-log" style="font-size:12px; opacity:0.85; min-height:36px; margin-bottom:10px;">
+                  &gt; Готов к работе. Нажмите команду ниже для теста сценария:
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="mini-btn-ghost" onclick="testBotCmd('/auto_delivery')">/auto_delivery</button>
+                  <button type="button" class="mini-btn-ghost" onclick="testBotCmd('/temp_mail')">/temp_mail</button>
+                  <button type="button" class="mini-btn-ghost" onclick="testBotCmd('/analytics')">/analytics</button>
+                </div>
+              </div>
+
+              <h3 class="card-title">LootFlow &amp; TempMail — Экосистема ботов</h3>
+              <p class="card-desc">
+                Автоматизированные боты и цифровые витрины для мгновенной выдачи товаров 24/7, генерации временных почт, приёма оплаты и администрирования.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Стек: Python, Aiogram 3, PostgreSQL</span>
+              <button type="button" class="mini-btn-ghost" onclick="prefillOrder('Telegram-бот / Магазин (по аналогии с LootFlow)')">Заказать аналог →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PANEL 02: УСЛУГИ И ТОВАРЫ + КОНФИГУРАТОР                        -->
+      <!-- =============================================================== -->
+      <div class="section-panel" id="panel-services">
+        <div class="panel-header">
+          <div class="panel-eyebrow">02 // PRODUCTS &amp; SERVICES</div>
+          <h2 class="panel-title">Услуги, товары и оценка стоимости</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>SKU 01</span><span>3–5 ДНЕЙ</span></div>
+              <h3 class="card-title">Лендинги и сайты</h3>
+              <p class="card-desc">Индивидуальный дизайн, интерактивная 3D/Canvas графика, полная адаптация под iOS и Android, деплой на хостинг или GitHub Pages.</p>
+            </div>
+            <div class="card-footer">
+              <strong style="color:var(--cream); font-size:15px;">от 5 000 ₽</strong>
+              <button type="button" class="mini-btn" onclick="prefillOrder('Лендинг / Сайт под ключ (от 5 000 ₽)')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>SKU 02</span><span>5–10 ДНЕЙ</span></div>
+              <h3 class="card-title">Telegram Mini Apps</h3>
+              <p class="card-desc">Веб-приложения и игры внутри Telegram: авторизация в один клик, лидерборды, каталоги, анимации и интеграция с ботом.</p>
+            </div>
+            <div class="card-footer">
+              <strong style="color:var(--cream); font-size:15px;">от 10 000 ₽</strong>
+              <button type="button" class="mini-btn" onclick="prefillOrder('Telegram Mini App (от 10 000 ₽)')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>SKU 03</span><span>2–4 ДНЯ</span></div>
+              <h3 class="card-title">Telegram-боты</h3>
+              <p class="card-desc">Боты на Python (Aiogram): воронки продаж, автовыдача, парсеры, CRM-интеграции, рассылки и удобная админ-панель.</p>
+            </div>
+            <div class="card-footer">
+              <strong style="color:var(--cream); font-size:15px;">от 3 500 ₽</strong>
+              <button type="button" class="mini-btn" onclick="prefillOrder('Telegram-бот на Python (от 3 500 ₽)')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>SKU 04</span><span>4–7 ДНЕЙ</span></div>
+              <h3 class="card-title">Витрины и магазины</h3>
+              <p class="card-desc">Цифровые витрины товаров с корзиной, фильтрами, сценариями приёма оплаты и мгновенными уведомлениями о заказах.</p>
+            </div>
+            <div class="card-footer">
+              <strong style="color:var(--cream); font-size:15px;">от 8 000 ₽</strong>
+              <button type="button" class="mini-btn" onclick="prefillOrder('Цифровая витрина / Магазин (от 8 000 ₽)')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Cost & Module Configurator -->
+        <div class="cfg-box">
+          <div>
+            <div class="panel-eyebrow">КОНФИГУРАТОР ПРОЕКТА</div>
+            <h3 class="card-title">Соберите нужные модули</h3>
+            <p style="font-size:13px; color:rgba(245,239,226,0.7);">
+              Нажмите на модули ниже, чтобы рассчитать ориентировочную стоимость и срок запуска.
+            </p>
+            <div class="cfg-chips" id="cfg-chips">
+              <button type="button" class="cfg-chip active" data-price="4000" data-days="2" data-label="Индивидуальный UI/UX дизайн">+ UI/UX Дизайн (4 000 ₽)</button>
+              <button type="button" class="cfg-chip" data-price="3500" data-days="2" data-label="3D / Canvas интерактив">+ 3D / Canvas графика (3 500 ₽)</button>
+              <button type="button" class="cfg-chip" data-price="3500" data-days="2" data-label="Telegram-бот / Backend API">+ Telegram-бот / API (3 500 ₽)</button>
+              <button type="button" class="cfg-chip" data-price="2500" data-days="1" data-label="База данных и админ-панель">+ База данных и админка (2 500 ₽)</button>
+              <button type="button" class="cfg-chip" data-price="2000" data-days="1" data-label="Интеграция приёма оплаты">+ Приём оплаты (2 000 ₽)</button>
+              <button type="button" class="cfg-chip" data-price="1000" data-days="1" data-label="Деплой и настройка домена">+ Деплой на сервер (1 000 ₽)</button>
+            </div>
+          </div>
+
+          <div class="cfg-summary">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:12px;">
+              <span style="font-size:12px; opacity:0.65; text-transform:uppercase;">Оценка бюджета:</span>
+              <strong id="cfg-price" style="font-size:26px; font-family:Antonio,sans-serif;">4 000 ₽</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:12px; opacity:0.65; text-transform:uppercase;">Срок разработки:</span>
+              <span id="cfg-days" style="font-size:14px;">~ 2–3 дня</span>
+            </div>
+            <button type="button" class="pill" style="width:100%; height:44px;" onclick="transferConfigToBrief()">
+              Перенести в заявку →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PANEL 03: СХЕМА РАБОТЫ (4-step Workflow)                        -->
+      <!-- =============================================================== -->
+      <div class="section-panel" id="panel-process">
+        <div class="panel-header">
+          <div class="panel-eyebrow">03 // WORKFLOW ARCHITECTURE</div>
+          <h2 class="panel-title">Схема работы от идеи до запуска</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>ЭТАП 01</span><span>BRIEF</span></div>
+              <h3 class="card-title">01. Бриф и прототип</h3>
+              <p class="card-desc">
+                Обсуждаем задачу в Telegram, определяем ключевые сценарии пользователей, фиксируем прозрачную стоимость и точные сроки без скрытых доплат.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Результат: ТЗ и структура</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>ЭТАП 02</span><span>DESIGN</span></div>
+              <h3 class="card-title">02. Дизайн и архитектура</h3>
+              <p class="card-desc">
+                Создаём визуальную концепцию с акцентом на типографику, микро-анимации и удобство на мобильных экранах. Согласовываем интерактивный макет.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Результат: UI-система и прототип</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>ЭТАП 03</span><span>BUILD</span></div>
+              <h3 class="card-title">03. Разработка и тесты</h3>
+              <p class="card-desc">
+                Пишем чистый, производительный код. Подключаем Telegram Bot API, базы данных, платёжные шлюзы и тестируем работу на iOS, Android и Desktop.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Результат: Рабочий продукт</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-meta"><span>ЭТАП 04</span><span>LAUNCH</span></div>
+              <h3 class="card-title">04. Деплой и поддержка</h3>
+              <p class="card-desc">
+                Разворачиваем проект на хостинге или сервере, подключаем домен, передаём исходный код и остаёмся на связи для развития функционала.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Результат: Релиз и исходники</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PANEL 04: КОНТАКТЫ И БРИФ                                       -->
+      <!-- =============================================================== -->
+      <div class="section-panel" id="panel-contact">
+        <div class="panel-header">
+          <div class="panel-eyebrow">04 // DIRECT CONNECTION</div>
+          <h2 class="panel-title">Контакты и быстрый бриф</h2>
+        </div>
+
+        <div class="form-grid">
+          <!-- Left: Direct Links with Copy -->
+          <div>
+            <p style="font-size:14px; line-height:1.6; color:rgba(245,239,226,0.75); margin-bottom:20px;">
+              Напишите напрямую разработчику в Telegram или заполните форму справа — мы сформируем готовое сообщение и откроем диалог.
+            </p>
+
+            <div class="contact-row">
+              <div>
+                <div style="font-size:10px; opacity:0.6; letter-spacing:0.14em;">TELEGRAM // РАЗРАБОТЧИК</div>
+                <a href="https://t.me/alwayssowdev" target="_blank" rel="noopener noreferrer" style="font-size:15px; font-weight:500;">@alwayssowdev</a>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="mini-btn-ghost" onclick="copyText('@alwayssowdev')">Копировать</button>
+                <a href="https://t.me/alwayssowdev" target="_blank" rel="noopener noreferrer" class="mini-btn">Написать ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <div style="font-size:10px; opacity:0.6; letter-spacing:0.14em;">TELEGRAM // КАНАЛ СТУДИИ</div>
+                <a href="https://t.me/alwaysstudiioo" target="_blank" rel="noopener noreferrer" style="font-size:15px; font-weight:500;">t.me/alwaysstudiioo</a>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="mini-btn-ghost" onclick="copyText('https://t.me/alwaysstudiioo')">Копировать</button>
+                <a href="https://t.me/alwaysstudiioo" target="_blank" rel="noopener noreferrer" class="mini-btn-ghost">Открыть ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <div style="font-size:10px; opacity:0.6; letter-spacing:0.14em;">WEB // ПОРТФОЛИО</div>
+                <a href="https://alwayysow-cell.github.io/always-studio/" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:500;">alwayysow-cell.github.io/always-studio</a>
+              </div>
+              <button type="button" class="mini-btn-ghost" onclick="copyText('https://alwayysow-cell.github.io/always-studio/')">Копировать</button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Telegram Brief Builder -->
+          <form class="card" id="brief-form">
+            <div class="field-group">
+              <label class="field-label" for="brief-name">Ваше имя</label>
+              <input class="field-input" id="brief-name" type="text" required placeholder="Александр" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="brief-tg">Ваш Telegram (@username)</label>
+              <input class="field-input" id="brief-tg" type="text" required placeholder="@username" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="brief-task">Задача или выбранная конфигурация</label>
+              <textarea class="field-input" id="brief-task" rows="4" required placeholder="Опишите идею сайта, бота или Telegram Mini App..."></textarea>
+            </div>
+
+            <button type="submit" class="pill" style="width:100%; height:46px;">
+              Отправить в Telegram (@alwayssowdev) →
+            </button>
+          </form>
         </div>
       </div>
     </div>
-
-    <div class="card">
-      <div>
-        <div class="tag">2.5D Simulator • Telegram App</div>
-        <h3>HashFarm: Mining Tycoon</h3>
-        <p>Симулятор майнинг-фермы с апгрейдом оборудования, экономикой токенов и админ-панелью.</p>
-      </div>
-      <div class="demo-box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span id="hf-stat">Хешрейт: 4.2 TH/s</span>
-          <button class="mini-btn" id="hf-boost">Разгон +1.5</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="tag">SaaS Web Builder • No-Code</div>
-        <h3>BioCard</h3>
-        <p>Конструктор цифровых визиток с тарифами Free, PRO и MAX, мгновенным предпросмотром и приёмом оплат.</p>
-      </div>
-      <div class="demo-box">
-        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
-          <span id="bc-mode">Тариф: PRO (400 ₽)</span>
-          <button class="mini-btn" id="bc-switch">Сменить тариф</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="tag">P2P Marketplace & Bots</div>
-        <h3>LootFlow & Always Store</h3>
-        <p>Платформа цифровых товаров и Telegram-боты с автоматической выдачей заказов 24/7.</p>
-      </div>
-      <div class="demo-box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span>Статус API: Online (99.9%)</span>
-          <a href="https://t.me/alwaysstudiioo" target="_blank" class="mini-btn">Канал ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SERVICES PANEL -->
-<div class="panel" id="panel-services">
-  <div class="panel-head">
-    <div>
-      <div class="tag">Форматы & Калькулятор</div>
-      <h2 class="panel-title">Услуги и стоимость</h2>
-    </div>
-    <button class="close-btn" data-close>Закрыть ✕</button>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <div class="tag">Web Development</div>
-        <h3>Лендинги и сайты-портфолио</h3>
-        <p>Адаптивный дизайн под iOS/Android, WebGL-анимации, высокая скорость загрузки и деплой на хостинг.</p>
-      </div>
-      <div class="tag">От 3 500 ₽ • 2–4 дня</div>
-    </div>
-    <div class="card">
-      <div>
-        <div class="tag">Telegram Ecosystem</div>
-        <h3>Telegram Mini Apps (WebApp)</h3>
-        <p>Полноценные веб-приложения внутри Telegram: игры, магазины, личные кабинеты и реферальные системы.</p>
-      </div>
-      <div class="tag">От 6 000 ₽ • 4–7 дней</div>
-    </div>
-    <div class="card">
-      <div>
-        <div class="tag">Automation</div>
-        <h3>Python Telegram-боты</h3>
-        <p>Автопродажи, приём платежей, рассылки, парсинг и удобная админ-панель управления.</p>
-      </div>
-      <div class="tag">От 2 500 ₽ • 1–3 дня</div>
-    </div>
   </div>
 
-  <div class="card">
-    <div class="tag">Интерактивный расчёт</div>
-    <h3>Соберите конфигурацию проекта</h3>
-    <div class="calc-row" id="calcOptions">
-      <button class="mini-btn active" data-price="3500">Лендинг / Сайт (3 500 ₽)</button>
-      <button class="mini-btn" data-price="6000">Telegram Mini App (6 000 ₽)</button>
-      <button class="mini-btn" data-price="2500">Telegram Бот (2 500 ₽)</button>
-      <button class="mini-btn" data-price="2000">+ Админ-панель (2 000 ₽)</button>
-      <button class="mini-btn" data-price="1500">+ Подключение оплаты (1 500 ₽)</button>
-    </div>
-    <div class="total-bar">
-      <div>
-        <div class="tag">Ориентировочная оценка</div>
-        <div class="price-val" id="totalPrice">3 500 ₽</div>
-      </div>
-      <button class="pill" data-open="contact">Оформить заявку</button>
-    </div>
+  <!-- Full-Screen Pulsing Dot Loader (Exact Fernhollow behavior) -->
+  <div class="loader" id="loader">
+    <span></span>
   </div>
-</div>
 
-<!-- PROCESS PANEL -->
-<div class="panel" id="panel-process">
-  <div class="panel-head">
-    <div>
-      <div class="tag">Прозрачный пайплайн</div>
-      <h2 class="panel-title">Схема работы</h2>
-    </div>
-    <button class="close-btn" data-close>Закрыть ✕</button>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="tag">Шаг 01</div><h3>Бриф и прототип</h3><p>Фиксируем задачу, структуру экранов, механику и точную стоимость без скрытых доплат.</p></div>
-    <div class="card"><div class="tag">Шаг 02</div><h3>UI/UX и визуал</h3><p>Создаём чистый современный интерфейс с акцентом на удобство с мобильного телефона.</p></div>
-    <div class="card"><div class="tag">Шаг 03</div><h3>Разработка и тесты</h3><p>Пишем код, подключаем Telegram API, базы данных и проверяем работу на реальных устройствах.</p></div>
-    <div class="card"><div class="tag">Шаг 04</div><h3>Запуск и передача</h3><p>Разворачиваем проект на сервере или GitHub Pages, передаём исходники и инструкцию.</p></div>
-  </div>
-</div>
-
-<!-- CONTACT PANEL -->
-<div class="panel" id="panel-contact">
-  <div class="panel-head">
-    <div>
-      <div class="tag">Прямая связь</div>
-      <h2 class="panel-title">Контакты Always Studio</h2>
-    </div>
-    <button class="close-btn" data-close>Закрыть ✕</button>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <div class="tag">Разработчик и основатель</div>
-        <h3>@alwayssowdev</h3>
-        <p>Прямой контакт в Telegram для обсуждения ТЗ, сроков и стоимости вашего проекта.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="pill" href="https://t.me/alwayssowdev" target="_blank">Написать в Telegram</a>
-        <button class="mini-btn" id="copyHandle">Скопировать @alwayssowdev</button>
-      </div>
-    </div>
-    <div class="card">
-      <div>
-        <div class="tag">Официальный канал</div>
-        <h3>@alwaysstudiioo</h3>
-        <p>Анонсы новых релизов, демо-версии мини-приложений и новости студии.</p>
-      </div>
-      <div>
-        <a class="mini-btn" href="https://t.me/alwaysstudiioo" target="_blank">Перейти в канал ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="loader" id="loader"><span></span></div>
-
-<script src="https://unpkg.com/three@0.154.0/build/three.min.js"></script>
-<script>
-// 1. Safe Loader & UI Reveal
-const loader = document.getElementById('loader');
-const ui = document.getElementById('ui');
-function revealSite() {
-  loader.classList.add('gone');
-  setTimeout(() => ui.classList.add('on'), 120);
-}
-// Failsafe so mobile Safari never gets stuck on loader
-setTimeout(revealSite, 900);
-
-// 2. Three.js Night Flower & Particle Valley Engine
-(function initValley() {
-  const container = document.getElementById('valley');
-  if (!window.THREE) { revealSite(); return; }
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.032);
-
-  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 140);
-  camera.position.set(0, 2.2, 12);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  container.appendChild(renderer.domElement);
-
-  // Soft glowing flower sprite texture
-  const spriteCanvas = document.createElement('canvas');
-  spriteCanvas.width = 64; spriteCanvas.height = 64;
-  const sctx = spriteCanvas.getContext('2d');
-  const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, 'rgba(245,239,226,1)');
-  grad.addColorStop(0.35, 'rgba(245,239,226,0.75)');
-  grad.addColorStop(0.7, 'rgba(245,239,226,0.18)');
-  grad.addColorStop(1, 'rgba(245,239,226,0)');
-  sctx.fillStyle = grad;
-  sctx.fillRect(0, 0, 64, 64);
-  const spriteTex = new THREE.CanvasTexture(spriteCanvas);
-
-  // Generate valley terrain points
-  const COUNT = window.innerWidth < 820 ? 2800 : 5200;
-  const geo = new THREE.BufferGeometry();
-  const basePos = new Float32Array(COUNT * 3);
-  const pos = new Float32Array(COUNT * 3);
-  const sizes = new Float32Array(COUNT);
-
-  for (let i = 0; i < COUNT; i++) {
-    const x = (Math.random() - 0.5) * 46;
-    const z = (Math.random() - 0.5) * 90;
-    const valleyCurve = Math.pow(Math.abs(x) * 0.16, 1.85);
-    const wave = Math.sin(x * 0.35) * Math.cos(z * 0.25) * 0.85;
-    const y = valleyCurve + wave - 1.5 + (Math.random() - 0.5) * 0.4;
-
-    basePos[i * 3] = pos[i * 3] = x;
-    basePos[i * 3 + 1] = pos[i * 3 + 1] = y;
-    basePos[i * 3 + 2] = pos[i * 3 + 2] = z;
-    sizes[i] = 0.25 + Math.random() * 0.55;
-  }
-
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-
-  const mat = new THREE.PointsMaterial({
-    size: 0.48,
-    map: spriteTex,
-    color: 0xf5efe2,
-    transparent: true,
-    opacity: 0.9,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-
-  const points = new THREE.Points(geo, mat);
-  scene.add(points);
-
-  // Interactive state
-  let scrollVel = 0;
-  let cameraZ = 12;
-  let mouse = new THREE.Vector2(99, 99);
-  let targetTilt = new THREE.Vector2(0, 0);
-  let hoverDisperse = 0;
-  let targetHoverDisperse = 0;
-
-  window.addEventListener('pointermove', (e) => {
-    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    targetTilt.x = mouse.x * 0.14;
-    targetTilt.y = mouse.y * 0.09;
-  }, { passive: true });
-
-  window.addEventListener('wheel', (e) => {
-    scrollVel += e.deltaY * 0.0022;
-  }, { passive: true });
-
-  let lastTouchY = null;
-  window.addEventListener('touchstart', (e) => {
-    if (e.touches[0]) lastTouchY = e.touches[0].clientY;
-  }, { passive: true });
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches[0] && lastTouchY !== null) {
-      const dy = lastTouchY - e.touches[0].clientY;
-      scrollVel += dy * 0.015;
-      lastTouchY = e.touches[0].clientY;
+  <!-- ===================================================================== -->
+  <!-- THREE.JS NIGHT FLOWER VALLEY ENGINE & INTERFACE CONTROLLER            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Guaranteed reveal helper so iOS Safari never freezes on loader
+    let __uiRevealed = false;
+    function revealInterface() {
+      const loaderEl = document.getElementById('loader');
+      if (loaderEl) loaderEl.classList.add('gone');
+      if (!__uiRevealed) {
+        __uiRevealed = true;
+        document.getElementById('ui').classList.add('on');
+        document.getElementById('header').classList.add('on');
+        document.getElementById('corner').classList.add('on');
+        document.getElementById('corner-left').classList.add('on');
+      }
     }
-  }, { passive: true });
+    setTimeout(revealInterface, 950);
 
-  const goBtn = document.getElementById('go');
-  goBtn.addEventListener('pointerenter', () => { targetHoverDisperse = 1; setFilterMuffle(true); });
-  goBtn.addEventListener('pointerleave', () => { targetHoverDisperse = 0; setFilterMuffle(false); });
+    class NightFlowerValley {
+      constructor(container, onLoaded, onIntroDone) {
+        this.container = container.querySelector('.js-canvas-container') || container;
+        this.onLoaded = onLoaded;
+        this.onIntroDone = onIntroDone;
 
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+        this.isMobile = window.innerWidth < 820 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.dpr = Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.75 : 2);
 
-  const clock = new THREE.Clock();
-  let firstFrameDone = false;
+        this.scrollProgress = 0.04;
+        this.scrollVelocity = 0;
+        this.idleSpeed = 0.00018;
+        this.hoverFactor = 0;
+        this.targetHoverFactor = 0;
+        this.introProgress = 0;
+        this.introFinished = false;
 
-  function animate() {
-    requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
+        this.mouseNDC = new THREE.Vector2(99, 99);
+        this.smoothMouseNDC = new THREE.Vector2(0, 0);
+        this.mouseActive = false;
 
-    hoverDisperse += (targetHoverDisperse - hoverDisperse) * 0.05;
-    const speed = (0.028 + scrollVel) * (1 - hoverDisperse * 0.85);
-    cameraZ -= speed;
-    scrollVel *= 0.92;
+        this.initScene();
+        this.createTextures();
+        this.createCameraPath();
+        this.createFlowerValley();
+        this.createDustAndRays();
+        this.bindEvents();
 
-    if (cameraZ < -30) cameraZ = 25;
-    if (cameraZ > 30) cameraZ = -25;
+        setTimeout(() => {
+          if (this.onLoaded) this.onLoaded();
+        }, 300);
 
-    camera.position.z = cameraZ;
-    camera.position.x += (targetTilt.x * 3 - camera.position.x) * 0.05;
-    camera.position.y += (2.2 + targetTilt.y * 2 - camera.position.y) * 0.05;
-    camera.lookAt(camera.position.x * 0.5, 0.5, cameraZ - 14);
+        this.clock = new THREE.Clock();
+        this.animate = this.animate.bind(this);
+        requestAnimationFrame(this.animate);
+      }
 
-    const arr = geo.attributes.position.array;
-    for (let i = 0; i < COUNT; i++) {
-      const ix = i * 3, iy = i * 3 + 1, iz = i * 3 + 2;
-      let z = basePos[iz];
-      if (z - cameraZ > 15) basePos[iz] -= 90;
-      if (z - cameraZ < -75) basePos[iz] += 90;
+      initScene() {
+        this.scene = new THREE.Scene();
+        this.scene.background = new THREE.Color(0x000000);
+        this.scene.fog = new THREE.FogExp2(0x000000, 0.022);
 
-      const floatY = Math.sin(t * 1.4 + i) * 0.12;
-      const disperseY = hoverDisperse * (1.5 + (i % 7) * 0.45);
-      const disperseX = hoverDisperse * Math.sin(i) * 2.2;
+        this.camera = new THREE.PerspectiveCamera(48, this.width / this.height, 0.1, 140);
+        this.cameraRig = new THREE.Group();
+        this.cameraRig.add(this.camera);
+        this.scene.add(this.cameraRig);
 
-      arr[ix] = basePos[ix] + disperseX;
-      arr[iy] = basePos[iy] + floatY + disperseY;
-      arr[iz] = basePos[iz];
+        this.renderer = new THREE.WebGLRenderer({
+          antialias: !this.isMobile,
+          powerPreference: 'high-performance'
+        });
+        this.renderer.setSize(this.width, this.height);
+        this.renderer.setPixelRatio(this.dpr);
+        this.container.appendChild(this.renderer.domElement);
+      }
+
+      createTextures() {
+        const size = this.isMobile ? 64 : 128;
+        const half = size / 2;
+        const fCanvas = document.createElement('canvas');
+        fCanvas.width = size;
+        fCanvas.height = size;
+        const fCtx = fCanvas.getContext('2d');
+        fCtx.translate(half, half);
+
+        const halo = fCtx.createRadialGradient(0, 0, 1, 0, 0, half - 2);
+        halo.addColorStop(0, 'rgba(255, 252, 244, 0.95)');
+        halo.addColorStop(0.28, 'rgba(245, 239, 226, 0.45)');
+        halo.addColorStop(0.65, 'rgba(245, 239, 226, 0.08)');
+        halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        fCtx.fillStyle = halo;
+        fCtx.beginPath();
+        fCtx.arc(0, 0, half - 2, 0, Math.PI * 2);
+        fCtx.fill();
+
+        const scale = size / 128;
+        fCtx.fillStyle = 'rgba(255, 250, 240, 0.85)';
+        for (let i = 0; i < 5; i++) {
+          fCtx.save();
+          fCtx.rotate((i * Math.PI * 2) / 5);
+          fCtx.beginPath();
+          fCtx.ellipse(0, -18 * scale, 8.5 * scale, 19 * scale, 0, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.restore();
+        }
+
+        fCtx.fillStyle = '#ffffff';
+        fCtx.beginPath();
+        fCtx.arc(0, 0, 5.5 * scale, 0, Math.PI * 2);
+        fCtx.fill();
+
+        this.flowerTexture = new THREE.CanvasTexture(fCanvas);
+
+        const dCanvas = document.createElement('canvas');
+        dCanvas.width = 64;
+        dCanvas.height = 64;
+        const dCtx = dCanvas.getContext('2d');
+        const dGrad = dCtx.createRadialGradient(32, 32, 0, 32, 32, 30);
+        dGrad.addColorStop(0, 'rgba(245, 239, 226, 0.9)');
+        dGrad.addColorStop(0.4, 'rgba(245, 239, 226, 0.25)');
+        dGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        dCtx.fillStyle = dGrad;
+        dCtx.fillRect(0, 0, 64, 64);
+        this.dustTexture = new THREE.CanvasTexture(dCanvas);
+      }
+
+      createCameraPath() {
+        const points = [];
+        const segments = 16;
+        const loopLength = 240;
+        for (let i = 0; i < segments; i++) {
+          const t = i / segments;
+          const z = -t * loopLength;
+          const x = Math.sin(t * Math.PI * 4) * 7.5;
+          const y = 3.2 + Math.cos(t * Math.PI * 2) * 0.8;
+          points.push(new THREE.Vector3(x, y, z));
+        }
+        this.curve = new THREE.CatmullRomCurve3(points, true);
+        this.loopLength = loopLength;
+      }
+
+      getTerrainHeight(x, z) {
+        const valleyWall = Math.pow(Math.abs(x) * 0.14, 1.85) * 2.4;
+        const undulation = Math.sin(x * 0.22 + z * 0.08) * 0.65 + Math.cos(z * 0.14) * 0.45;
+        return valleyWall + undulation - 1.4;
+      }
+
+      createFlowerValley() {
+        const count = this.isMobile ? 2600 : 6800;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const scales = new Float32Array(count);
+        const seeds = new Float32Array(count);
+        const types = new Float32Array(count);
+
+        const palette = [
+          new THREE.Color('#f5efe2'),
+          new THREE.Color('#fff9eb'),
+          new THREE.Color('#d8d2c5'),
+          new THREE.Color('#e8c99b'),
+          new THREE.Color('#9fa89a')
+        ];
+
+        for (let i = 0; i < count; i++) {
+          const z = -Math.random() * this.loopLength;
+          const curveX = Math.sin((-z / this.loopLength) * Math.PI * 4) * 7.5;
+          const side = Math.random() > 0.5 ? 1 : -1;
+          const spread = (0.45 + Math.pow(Math.random(), 0.78) * 24.0) * side;
+          const x = curveX + spread;
+          const y = this.getTerrainHeight(spread, z) + (Math.random() - 0.3) * 0.35;
+
+          positions[i * 3] = x;
+          positions[i * 3 + 1] = y;
+          positions[i * 3 + 2] = z;
+
+          const isLeaf = Math.random() > 0.58;
+          types[i] = isLeaf ? 1.0 : 0.0;
+
+          const col = isLeaf
+            ? palette[4].clone().multiplyScalar(0.55 + Math.random() * 0.45)
+            : palette[Math.floor(Math.random() * 4)];
+
+          colors[i * 3] = col.r;
+          colors[i * 3 + 1] = col.g;
+          colors[i * 3 + 2] = col.b;
+
+          scales[i] = isLeaf ? 0.55 + Math.random() * 0.75 : 0.75 + Math.random() * 1.35;
+          seeds[i] = Math.random() * Math.PI * 2;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+        geometry.setAttribute('aScale', new THREE.BufferAttribute(scales, 1));
+        geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
+        geometry.setAttribute('aType', new THREE.BufferAttribute(types, 1));
+
+        this.valleyMaterial = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uCamZ: { value: 0 },
+            uLoopLength: { value: this.loopLength },
+            uMouseNDC: { value: new THREE.Vector2(99, 99) },
+            uHoverFactor: { value: 0 },
+            uPixelRatio: { value: this.dpr },
+            uFlowerMap: { value: this.flowerTexture },
+            uLeafMap: { value: this.dustTexture }
+          },
+          vertexShader: `
+            attribute vec3 aColor;
+            attribute float aScale;
+            attribute float aSeed;
+            attribute float aType;
+
+            uniform float uTime;
+            uniform float uCamZ;
+            uniform float uLoopLength;
+            uniform vec2 uMouseNDC;
+            uniform float uHoverFactor;
+            uniform float uPixelRatio;
+
+            varying vec3 vColor;
+            varying float vAlpha;
+            varying float vGlow;
+            varying float vType;
+
+            void main() {
+              vColor = aColor;
+              vType = aType;
+
+              vec3 pos = position;
+
+              float relZ = pos.z - uCamZ;
+              relZ = mod(relZ + uLoopLength * 0.15, uLoopLength) - uLoopLength * 0.85;
+              pos.z = uCamZ + relZ;
+
+              pos.x += sin(uTime * 1.1 + aSeed) * 0.12;
+              pos.y += cos(uTime * 0.9 + aSeed * 1.3) * 0.06;
+
+              if (uHoverFactor > 0.001) {
+                vec3 disperseDir = normalize(vec3(sin(aSeed * 3.1), 0.7 + cos(aSeed * 2.3) * 0.5, cos(aSeed * 1.7)));
+                pos += disperseDir * uHoverFactor * (2.6 + sin(aSeed) * 1.4);
+              }
+
+              vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+              float dist = -mvPosition.z;
+
+              float proximityBloom = smoothstep(58.0, 6.0, dist);
+              float nearFade = smoothstep(1.2, 3.8, dist);
+              float farFade = 1.0 - smoothstep(42.0, 68.0, dist);
+
+              vec4 projected = projectionMatrix * mvPosition;
+              vec2 screenPos = projected.xy / max(projected.w, 0.0001);
+
+              vec2 toPoint = screenPos - uMouseNDC;
+              toPoint.x *= 1.45;
+              float cursorDist = length(toPoint);
+              float cursorInfluence = smoothstep(0.36, 0.0, cursorDist);
+
+              if (cursorInfluence > 0.001) {
+                vec2 pushDir = normalize(toPoint + vec2(0.0001));
+                projected.xy += pushDir * cursorInfluence * 0.24 * projected.w;
+              }
+
+              vGlow = cursorInfluence + uHoverFactor * 0.35;
+              vAlpha = nearFade * farFade * (0.35 + proximityBloom * 0.65);
+
+              float sizeBoost = 1.0 + cursorInfluence * 0.65 + uHoverFactor * 0.25;
+              float baseSize = (aType > 0.5 ? 26.0 : 42.0) * aScale * (0.35 + proximityBloom * 0.85) * sizeBoost;
+              gl_PointSize = clamp((baseSize * uPixelRatio) / max(dist * 0.22, 0.8), 1.5, 84.0);
+              gl_Position = projected;
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D uFlowerMap;
+            uniform sampler2D uLeafMap;
+
+            varying vec3 vColor;
+            varying float vAlpha;
+            varying float vGlow;
+            varying float vType;
+
+            void main() {
+              vec4 tex = vType > 0.5
+                ? texture2D(uLeafMap, gl_PointCoord)
+                : texture2D(uFlowerMap, gl_PointCoord);
+
+              if (tex.a < 0.02) discard;
+
+              vec3 finalColor = mix(vColor, vec3(1.0, 0.98, 0.94), clamp(vGlow * 0.75, 0.0, 1.0));
+              float alpha = tex.a * vAlpha * (0.85 + vGlow * 0.4);
+              gl_FragColor = vec4(finalColor, clamp(alpha, 0.0, 1.0));
+            }
+          `,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+
+        this.flowerPoints = new THREE.Points(geometry, this.valleyMaterial);
+        this.flowerPoints.frustumCulled = false;
+        this.scene.add(this.flowerPoints);
+      }
+
+      createDustAndRays() {
+        const dustCount = this.isMobile ? 220 : 420;
+        const dustPos = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+          dustPos[i * 3] = (Math.random() - 0.5) * 34;
+          dustPos[i * 3 + 1] = Math.random() * 12;
+          dustPos[i * 3 + 2] = -Math.random() * this.loopLength;
+        }
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+
+        const dustMat = new THREE.PointsMaterial({
+          size: 0.22,
+          map: this.dustTexture,
+          color: 0xf5efe2,
+          transparent: true,
+          opacity: 0.45,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+
+        this.dustPoints = new THREE.Points(dustGeo, dustMat);
+        this.dustPoints.frustumCulled = false;
+        this.scene.add(this.dustPoints);
+      }
+
+      startHoverTransition() {
+        this.targetHoverFactor = 1.0;
+        if (window.__audioEngine) window.__audioEngine.setMuffled(true);
+      }
+
+      stopHoverTransition() {
+        this.targetHoverFactor = 0.0;
+        if (window.__audioEngine) window.__audioEngine.setMuffled(false);
+      }
+
+      bindEvents() {
+        window.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          this.mouseNDC.x = (e.clientX / this.width) * 2 - 1;
+          this.mouseNDC.y = -(e.clientY / this.height) * 2 + 1;
+          this.mouseActive = true;
+        }, { passive: true });
+
+        window.addEventListener('pointerleave', () => {
+          this.mouseActive = false;
+          this.mouseNDC.set(99, 99);
+        });
+
+        window.addEventListener('wheel', (e) => {
+          if (document.getElementById('studio-drawer').classList.contains('open')) return;
+          this.scrollVelocity += e.deltaY * 0.000018;
+        }, { passive: true });
+
+        let lastTouchY = null;
+        window.addEventListener('touchstart', (e) => {
+          if (document.getElementById('studio-drawer').classList.contains('open')) return;
+          if (e.touches.length > 0) {
+            lastTouchY = e.touches[0].clientY;
+            this.mouseNDC.x = (e.touches[0].clientX / this.width) * 2 - 1;
+            this.mouseNDC.y = -(e.touches[0].clientY / this.height) * 2 + 1;
+            this.mouseActive = true;
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (document.getElementById('studio-drawer').classList.contains('open')) return;
+          if (e.touches.length > 0 && lastTouchY !== null) {
+            const dy = lastTouchY - e.touches[0].clientY;
+            lastTouchY = e.touches[0].clientY;
+            this.scrollVelocity += dy * 0.00036;
+            this.mouseNDC.x = (e.touches[0].clientX / this.width) * 2 - 1;
+            this.mouseNDC.y = -(e.touches[0].clientY / this.height) * 2 + 1;
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+          lastTouchY = null;
+          this.mouseActive = false;
+          this.mouseNDC.set(99, 99);
+        }, { passive: true });
+
+        const handleResize = () => {
+          this.width = window.innerWidth;
+          this.height = window.innerHeight;
+          this.dpr = Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.75 : 2);
+          this.camera.aspect = this.width / this.height;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(this.width, this.height);
+          this.renderer.setPixelRatio(this.dpr);
+          this.valleyMaterial.uniforms.uPixelRatio.value = this.dpr;
+        };
+
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('orientationchange', () => setTimeout(handleResize, 120));
+      }
+
+      animate() {
+        const dt = Math.min(this.clock.getDelta(), 0.05);
+        const elapsed = this.clock.getElapsedTime();
+
+        if (!this.introFinished) {
+          this.introProgress = Math.min(1, this.introProgress + dt * 0.65);
+          if (this.introProgress >= 0.85) {
+            this.introFinished = true;
+            if (this.onIntroDone) this.onIntroDone();
+          }
+        } else if (this.onIntroDone) {
+          this.onIntroDone();
+        }
+
+        this.hoverFactor += (this.targetHoverFactor - this.hoverFactor) * Math.min(1, dt * 3.2);
+
+        const activeCruising = 1.0 - this.hoverFactor * 0.96;
+        this.scrollProgress = (this.scrollProgress + (this.idleSpeed + this.scrollVelocity) * activeCruising) % 1;
+        if (this.scrollProgress < 0) this.scrollProgress += 1;
+        this.scrollVelocity *= 0.91;
+
+        const camPos = this.curve.getPointAt(this.scrollProgress);
+        const lookAheadT = (this.scrollProgress + 0.035) % 1;
+        const lookTarget = this.curve.getPointAt(lookAheadT);
+
+        const introDrop = (1 - Math.pow(this.introProgress, 0.5)) * 7.5;
+        this.cameraRig.position.set(camPos.x, camPos.y + introDrop, camPos.z);
+        this.cameraRig.lookAt(lookTarget.x, lookTarget.y - 0.6, lookTarget.z);
+
+        const targetTiltX = this.mouseActive ? this.mouseNDC.x * 0.065 : 0;
+        const targetTiltY = this.mouseActive ? this.mouseNDC.y * 0.045 : 0;
+        this.smoothMouseNDC.x += (targetTiltX - this.smoothMouseNDC.x) * 0.06;
+        this.smoothMouseNDC.y += (targetTiltY - this.smoothMouseNDC.y) * 0.06;
+        this.camera.rotation.y = -this.smoothMouseNDC.x;
+        this.camera.rotation.x = this.smoothMouseNDC.y;
+
+        this.valleyMaterial.uniforms.uTime.value = elapsed;
+        this.valleyMaterial.uniforms.uCamZ.value = camPos.z;
+        this.valleyMaterial.uniforms.uMouseNDC.value.copy(this.mouseNDC);
+        this.valleyMaterial.uniforms.uHoverFactor.value = this.hoverFactor;
+
+        this.dustPoints.position.z = camPos.z + this.loopLength * 0.45;
+
+        this.renderer.render(this.scene, this.camera);
+        requestAnimationFrame(this.animate);
+      }
     }
-    geo.attributes.position.needsUpdate = true;
 
-    renderer.render(scene, camera);
-    if (!firstFrameDone) {
-      firstFrameDone = true;
-      revealSite();
+    // =======================================================================
+    // GENERATIVE WEB AUDIO AMBIENT ENGINE (iOS Safari Safe)
+    // =======================================================================
+    class ValleyAudioStore {
+      constructor() {
+        this.isInitialized = false;
+        this.isMuted = true;
+        this.ctx = null;
+        this.masterGain = null;
+        this.filter = null;
+      }
+
+      initAudio() {
+        if (this.isInitialized) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.0001;
+
+        this.filter = this.ctx.createBiquadFilter();
+        this.filter.type = 'lowpass';
+        this.filter.frequency.value = 1400;
+        this.filter.Q.value = 1.2;
+
+        const freqs = [73.42, 110.0, 164.81, 185.0];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const oscGain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = f;
+          oscGain.gain.value = idx === 0 ? 0.14 : 0.055;
+          osc.connect(oscGain);
+          oscGain.connect(this.filter);
+          osc.start();
+        });
+
+        this.filter.connect(this.masterGain);
+        this.masterGain.connect(this.ctx.destination);
+        this.isInitialized = true;
+      }
+
+      toggleMute() {
+        if (!this.isInitialized) this.initAudio();
+        if (!this.ctx) return true;
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        this.isMuted = !this.isMuted;
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(this.isMuted ? 0.0001 : 0.28, now, 0.35);
+        return this.isMuted;
+      }
+
+      setMuffled(muffled) {
+        if (!this.isInitialized || !this.filter || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        this.filter.frequency.cancelScheduledValues(now);
+        this.filter.frequency.setTargetAtTime(muffled ? 240 : 1400, now, 0.3);
+      }
     }
-  }
-  animate();
-})();
 
-// 3. Ambient Generative Audio with Low-Pass Muffle
-let audioCtx = null, masterGain = null, filterNode = null, isPlaying = false;
-function toggleAmbientAudio() {
-  const btn = document.getElementById('sound');
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AC();
-    filterNode = audioCtx.createBiquadFilter();
-    filterNode.type = 'lowpass';
-    filterNode.frequency.value = 950;
+    // =======================================================================
+    // SAFE THREE.JS LOADER WITH CDN FALLBACK & BOOT SEQUENCE
+    // =======================================================================
+    window.__audioEngine = new ValleyAudioStore();
+    let valleyInstance = null;
 
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0.001;
+    function startValleyEngine() {
+      if (!window.THREE || valleyInstance) {
+        revealInterface();
+        return;
+      }
+      try {
+        valleyInstance = new NightFlowerValley(
+          document.getElementById('valley'),
+          () => document.getElementById('loader').classList.add('gone'),
+          revealInterface
+        );
+      } catch (err) {
+        revealInterface();
+      }
+    }
 
-    [110, 164.81, 220, 277.18].forEach((freq) => {
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      g.gain.value = 0.035;
-      osc.connect(g);
-      g.connect(filterNode);
-      osc.start();
+    (function loadThreeWithFallback() {
+      const cdns = [
+        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r154/three.min.js',
+        'https://unpkg.com/three@0.154.0/build/three.min.js'
+      ];
+      let idx = 0;
+      function tryNext() {
+        if (window.THREE) {
+          startValleyEngine();
+          return;
+        }
+        if (idx >= cdns.length) {
+          revealInterface();
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = cdns[idx++];
+        s.async = true;
+        s.onload = startValleyEngine;
+        s.onerror = tryNext;
+        document.head.appendChild(s);
+      }
+      tryNext();
+    })();
+
+    // Sound Toggle Button
+    const soundBtn = document.getElementById('sound');
+    soundBtn.addEventListener('click', () => {
+      const muted = window.__audioEngine.toggleMute();
+      soundBtn.setAttribute('aria-pressed', String(!muted));
+      showToast(muted ? 'Звук долины выключен' : 'Атмосферный звук включён');
     });
-    filterNode.connect(masterGain);
-    masterGain.connect(audioCtx.destination);
-  }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  isPlaying = !isPlaying;
-  masterGain.gain.setTargetAtTime(isPlaying ? 0.45 : 0.0001, audioCtx.currentTime, 0.35);
-  btn.setAttribute('aria-pressed', String(isPlaying));
-}
-function setFilterMuffle(muffled) {
-  if (filterNode && audioCtx) {
-    filterNode.frequency.setTargetAtTime(muffled ? 260 : 950, audioCtx.currentTime, 0.25);
-  }
-}
-document.getElementById('sound').addEventListener('click', toggleAmbientAudio);
 
-// 4. Panels Navigation & Interactive Demos
-const panels = document.querySelectorAll('.panel');
-const hero = document.getElementById('hero');
-function openPanel(name) {
-  panels.forEach(p => p.classList.remove('open'));
-  const target = document.getElementById('panel-' + name);
-  if (target) {
-    target.classList.add('open');
-    hero.classList.add('hidden');
-  }
-}
-function closePanels() {
-  panels.forEach(p => p.classList.remove('open'));
-  hero.classList.remove('hidden');
-}
-document.querySelectorAll('[data-open]').forEach(btn => {
-  btn.addEventListener('click', () => openPanel(btn.dataset.open));
-});
-document.querySelectorAll('[data-close]').forEach(btn => {
-  btn.addEventListener('click', closePanels);
-});
-document.getElementById('go').addEventListener('click', () => openPanel('work'));
-document.getElementById('homeBtn').addEventListener('click', (e) => { e.preventDefault(); closePanels(); });
+    // Round Arrow CTA Hover & Click
+    const goBtn = document.getElementById('go');
+    goBtn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch' && valleyInstance) valleyInstance.startHoverTransition();
+    });
+    goBtn.addEventListener('pointerleave', () => {
+      if (!document.getElementById('studio-drawer').classList.contains('open') && valleyInstance) {
+        valleyInstance.stopHoverTransition();
+      }
+    });
+    goBtn.addEventListener('click', () => openStudioSection('work'));
 
-// Interactive Card Widgets
-let coins = 120;
-document.getElementById('pg-harvest').addEventListener('click', () => {
-  coins += 25;
-  document.getElementById('pg-stat').textContent = `Урожай: ${coins} 🪙 • Погода: Ясно`;
-});
+    // =======================================================================
+    // STUDIO OVERLAY DRAWER CONTROLLER
+    // =======================================================================
+    const drawer = document.getElementById('studio-drawer');
+    const uiLayer = document.getElementById('ui');
 
-let hashrate = 4.2;
-document.getElementById('hf-boost').addEventListener('click', () => {
-  hashrate = +(hashrate + 1.5).toFixed(1);
-  document.getElementById('hf-stat').textContent = `Хешрейт: ${hashrate} TH/s`;
-});
+    function openStudioSection(sectionId) {
+      drawer.classList.add('open');
+      uiLayer.classList.add('drawer-open');
+      if (valleyInstance) valleyInstance.startHoverTransition();
+      switchDrawerTab(sectionId);
+    }
 
-const tiers = ['Free (0 ₽)', 'PRO (400 ₽)', 'MAX (990 ₽)'];
-let tierIdx = 1;
-document.getElementById('bc-switch').addEventListener('click', () => {
-  tierIdx = (tierIdx + 1) % tiers.length;
-  document.getElementById('bc-mode').textContent = `Тариф: ${tiers[tierIdx]}`;
-});
+    function closeStudioDrawer() {
+      drawer.classList.remove('open');
+      uiLayer.classList.remove('drawer-open');
+      if (valleyInstance) valleyInstance.stopHoverTransition();
+      document.querySelectorAll('.nav-link').forEach((btn) => btn.classList.remove('active'));
+    }
 
-// Cost Calculator
-const calcBtns = document.querySelectorAll('#calcOptions .mini-btn');
-const totalEl = document.getElementById('totalPrice');
-calcBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    btn.classList.toggle('active');
-    let sum = 0;
-    calcBtns.forEach(b => { if (b.classList.contains('active')) sum += Number(b.dataset.price); });
-    totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
-  });
-});
+    function switchDrawerTab(sectionId) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === sectionId);
+      });
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.openSection === sectionId);
+      });
+      document.querySelectorAll('.section-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'panel-' + sectionId);
+      });
+      drawer.scrollTop = 0;
+    }
 
-// Copy Telegram Handle
-document.getElementById('copyHandle').addEventListener('click', function() {
-  navigator.clipboard?.writeText('@alwayssowdev');
-  this.textContent = 'Скопировано ✓';
-  setTimeout(() => this.textContent = 'Скопировать @alwayssowdev', 2000);
-});
-</script>
+    document.querySelectorAll('[data-open-section]').forEach((btn) => {
+      btn.addEventListener('click', () => openStudioSection(btn.dataset.openSection));
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchDrawerTab(btn.dataset.tab));
+    });
+
+    document.getElementById('close-drawer').addEventListener('click', closeStudioDrawer);
+    document.getElementById('logo-home').addEventListener('click', (e) => {
+      e.preventDefault();
+      closeStudioDrawer();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeStudioDrawer();
+      }
+    });
+
+    // =======================================================================
+    // INTERACTIVE CASE DEMOS & CONFIGURATOR LOGIC
+    // =======================================================================
+    let gardenPct = 28;
+    function waterGarden() {
+      gardenPct = Math.min(100, gardenPct + 24);
+      updateGardenUI();
+    }
+    function resetGarden() {
+      gardenPct = 28;
+      updateGardenUI();
+    }
+    function updateGardenUI() {
+      const stage = gardenPct < 50 ? 'РОСТОК' : gardenPct < 90 ? 'БУТОН' : 'ЦВЕТЕНИЕ';
+      document.getElementById('garden-status').textContent = `${stage} · ${gardenPct}%`;
+      document.getElementById('garden-flower').setAttribute('r', String(4 + (gardenPct / 100) * 14));
+      document.getElementById('garden-svg').style.transform = `scale(${(0.9 + (gardenPct / 100) * 0.25).toFixed(2)})`;
+    }
+
+    let hfRate = 148.0;
+    let hfBal = 0.0512;
+    let hfLoad = 62;
+    setInterval(() => {
+      hfBal += hfRate * 0.000001;
+      const el = document.getElementById('hf-bal');
+      if (el) el.textContent = hfBal.toFixed(4) + ' BTC';
+    }, 1000);
+
+    function boostFarm() {
+      hfRate = +(hfRate + 15.0).toFixed(1);
+      hfLoad = Math.min(98, hfLoad + 7);
+      document.getElementById('hf-rate').textContent = hfRate + ' TH/s';
+      document.getElementById('hf-load').textContent = hfLoad + '%';
+    }
+
+    function setBioSkin(skin) {
+      const box = document.getElementById('biocard-box');
+      if (skin === 'cream') {
+        box.style.background = '#f5efe2';
+        box.style.color = '#151510';
+      } else {
+        box.style.background = '#080806';
+        box.style.color = '#f5efe2';
+      }
+    }
+
+    function testBotCmd(cmd) {
+      const log = document.getElementById('bot-log');
+      if (cmd === '/auto_delivery') {
+        log.innerHTML = '&gt; Оплата подтверждена. Цифровой товар отправлен покупателю за <strong>0.19 сек</strong>.';
+      } else if (cmd === '/temp_mail') {
+        const id = Math.random().toString(36).substring(2, 7);
+        log.innerHTML = `&gt; Временный ящик <strong>${id}@always-mail.io</strong> активирован на 15 минут.`;
+      } else {
+        log.innerHTML = '&gt; Статистика за 24ч: <strong>1 640 транзакций</strong> · Uptime 99.99%.';
+      }
+    }
+
+    // Configurator chips
+    const cfgChips = document.querySelectorAll('.cfg-chip');
+    cfgChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+        recalcConfig();
+      });
+    });
+
+    function recalcConfig() {
+      let total = 0;
+      let days = 0;
+      cfgChips.forEach((c) => {
+        if (c.classList.contains('active')) {
+          total += Number(c.dataset.price);
+          days += Number(c.dataset.days);
+        }
+      });
+      document.getElementById('cfg-price').textContent = total > 0 ? total.toLocaleString('ru-RU') + ' ₽' : 'от 3 500 ₽';
+      document.getElementById('cfg-days').textContent = days > 0 ? `~ ${days}–${days + 2} дн.` : '~ 2–3 дня';
+    }
+
+    function transferConfigToBrief() {
+      const selected = [];
+      cfgChips.forEach((c) => {
+        if (c.classList.contains('active')) selected.push(c.dataset.label);
+      });
+      const price = document.getElementById('cfg-price').textContent;
+      const days = document.getElementById('cfg-days').textContent;
+      const text = selected.length
+        ? `Сборка из конфигуратора (${price}, срок ${days}):\n— ${selected.join('\n— ')}`
+        : 'Интересует разработка проекта под ключ.';
+      prefillOrder(text);
+    }
+
+    function prefillOrder(text) {
+      openStudioSection('contact');
+      document.getElementById('brief-task').value = text;
+      showToast('Шаблон задачи добавлен в форму');
+    }
+
+    // Copy helper & Toast (iOS Clipboard API + fallback)
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast('Скопировано: ' + str)).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Скопировано: ' + str);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Brief form submission -> Telegram direct message
+    document.getElementById('brief-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('brief-name').value.trim();
+      const tg = document.getElementById('brief-tg').value.trim();
+      const task = document.getElementById('brief-task').value.trim();
+      const msg = `Заявка в Always Studio\n\nИмя: ${name}\nTelegram: ${tg}\nЗадача:\n${task}`;
+      window.open(`https://t.me/alwayssowdev?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      showToast('Открываем Telegram @alwayssowdev...');
+    });
+  </script>
 </body>
 </html>
